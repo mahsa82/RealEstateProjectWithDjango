@@ -1,0 +1,94 @@
+{% extends 'shared/_layout.html' %}
+{% load humanize %}
+{% load poll_extras %}
+{% load jalali_tags %}
+
+{% block title %}
+    برنامه‌ریزی بازدید برای {{ property.title }} - {{ site_setting.site_name }}
+{% endblock %}
+
+{% block content %}
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main class="main">
+        <!-- Page Title -->
+        <div class="page-title light-background">
+            <div class="container d-lg-flex justify-content-between align-items-center">
+                <h1 class="mb-2 mb-lg-0">برنامه‌ریزی بازدید برای {{ property.title }}</h1>
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="{% url 'index_page' %}">صفحه اصلی</a></li>
+                        <li><a href="{% url 'property_module:property_list' %}">املاک</a></li>
+                        <li><a href="{% url 'property_module:property_detail' property.slug %}">{{ property.title|truncatechars:20 }}</a></li>
+                        <li class="current">برنامه‌ریزی بازدید</li>
+                    </ol>
+                </nav>
+            </div>
+        </div><!-- End Page Title -->
+
+        <section id="schedule-viewing" class="section">
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">انتخاب روز و زمان بازدید</h4>
+                                <form method="post" action="">
+                                    {% csrf_token %}
+                                    <div class="mb-3">
+                                        <label for="selected_day" class="form-label">روز هفته</label>
+                                        <select id="selected_day" name="selected_day" class="form-select">
+                                            <option value="">-- انتخاب روز --</option>
+                                            {% for date_str in sorted_days %}
+                                                <option value="{{ date_str }}">{{ date_str|date:"Y-m-d" }} ({{ days_times|lookup:date_str|lookup:'day_name' }})</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="selected_time" class="form-label">بازه زمانی</label>
+                                        <select id="selected_time" name="selected_time" class="form-select" disabled>
+                                            <option value="">-- ابتدا روز را انتخاب کنید --</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-success w-100">ثبت درخواست بازدید</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const daysTimes = {{ days_times_json|safe }};
+        const daySelect = document.getElementById('selected_day');
+        const timeSelect = document.getElementById('selected_time');
+
+        daySelect.addEventListener('change', function() {
+            const selectedDate = this.value;
+            timeSelect.innerHTML = '<option value="">-- انتخاب زمان --</option>';
+            timeSelect.disabled = false;
+
+            if (selectedDate && daysTimes[selectedDate]) {
+                daysTimes[selectedDate].times.forEach(function(timeObj) {
+                    const option = document.createElement('option');
+                    option.value = timeObj.time_slot;
+                    option.textContent = timeObj.time_slot;
+                    timeSelect.appendChild(option);
+                });
+            } else {
+                timeSelect.disabled = true;
+            }
+        });
+    </script>
+{% endblock %}

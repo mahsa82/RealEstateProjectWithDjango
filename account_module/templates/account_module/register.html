@@ -1,0 +1,43 @@
+{% extends 'shared/_layout.html' %}
+
+{% block title %} ثبت نام - {{ site_setting.site_name }}{% endblock %}
+
+{% block content %}
+<section class="d-flex align-items-center justify-content-center min-vh-100">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="contact-form-wrapper shadow p-4 rounded bg-white">
+          <h3 class="text-center mb-4">فرم ثبت نام</h3>
+          <p class="text-center mb-4">
+            لطفا اطلاعات زیر را کامل کنید.
+          </p>
+          <form action="{% url 'register_page' %}" method="post">
+            {% csrf_token %}
+            <div class="mb-3 {% if register_form.email.errors %}text-danger{% endif %}">
+              {{ register_form.email.label_tag }}
+              {{ register_form.email }}
+              {{ register_form.email.errors }}
+            </div>
+            <div class="mb-3 {% if register_form.password.errors %}text-danger{% endif %}">
+              {{ register_form.password.label_tag }}
+              {{ register_form.password }}
+              {{ register_form.password.errors }}
+            </div>
+            <div class="mb-3 {% if register_form.confirm_password.errors %}text-danger{% endif %}">
+              {{ register_form.confirm_password.label_tag }}
+              {{ register_form.confirm_password }}
+              {{ register_form.confirm_password.errors }}
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn btn-success btn-lg">
+                ثبت نام
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

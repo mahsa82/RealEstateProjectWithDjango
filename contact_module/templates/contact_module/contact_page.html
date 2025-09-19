@@ -1,0 +1,118 @@
+{% extends 'shared/_layout.html' %}
+
+{% block title %}
+    تماس با ما - {{ site_setting.site_name }}
+{% endblock %}
+
+{% block content %}
+    <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">تماس با ما</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index_page' %}">خانه</a></li>
+            <li class="current">تماس با ما</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Contact 2 Section -->
+    <section id="contact-2" class="contact-2 section">
+
+      <!-- Map Section -->
+      <div class="map-container mb-5">
+        <iframe id="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3281.9365467164403!2d50.90362852456566!3d34.65630538559409!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f93bb9cd2ece02d%3A0xae2ced2b44abebf4!2z2KfYs9iq2KfZhiDZgtmF2Iwg2YLZhdiMINiu24zYp9io2KfZhiDbsdu5INiv24zYjCDYp9uM2LHYp9mG!5e0!3m2!1sfa!2s!4v1752409914493!5m2!1sfa!2s" ></iframe>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Contact Info -->
+        <div class="row g-4 mb-5" data-aos="fade-up" data-aos-delay="300">
+          <div class="col-md-6">
+            <div class="contact-info-card">
+              <div class="icon-box">
+                <i class="bi bi-geo-alt"></i>
+              </div>
+              <div class="info-content">
+                <h4>موقعیت</h4>
+                <p>قم ، باجک2 ، خیابان 19 دی</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="contact-info-card">
+              <div class="icon-box">
+                <i class="bi bi-telephone"></i>
+              </div>
+              <div class="info-content">
+                <h4>تلفن و آدرس ایمیل</h4>
+                <p>{{ site_setting.phone }}</p>
+                <p>{{ site_setting.email }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="row justify-content-center mb-5" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-lg-10">
+            <div class="contact-form-wrapper">
+              <h2 class="text-center mb-4">ارسال پیغام</h2>
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-success">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+              <form action="{% url 'contact_page' %}" method="post">
+                  {% csrf_token %}
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="form-group {% if form.name.errors %}text-danger{% endif %}">
+                      {{ form.name }}
+                      {{ form.name.errors }}
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-group {% if form.email.errors %}text-danger{% endif %}">
+                      {{ form.email }}
+                      {{ form.email.errors }}
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-group {% if form.subject.errors %}text-danger{% endif %}">
+                      {{ form.subject }}
+                      {{ form.subject.errors }}
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-group {% if form.message.errors %}text-danger{% endif %}">
+                      {{ form.message }}
+                      {{ form.message.errors }}
+                    </div>
+                  </div>
+
+
+                  <div class="col-12 text-center">
+                    <button type="submit" class="btn-submit">ارسال پیام</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Contact 2 Section -->
+
+  </main>
+{% endblock %}

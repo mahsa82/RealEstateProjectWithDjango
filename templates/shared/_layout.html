@@ -1,0 +1,24 @@
+{% load render_partial %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>{% block title %}{% endblock %}</title>
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    {% include 'shared/header_refrences.html' %}
+  </head>
+
+  <body class="index-page">
+  
+
+    {% render_partial 'home_module.views.site_header_component' %}
+    
+    {% block content %}{% endblock %}
+    
+    {% render_partial 'home_module.views.site_footer_component' %}
+    {% include 'shared/footer_refrences.html' %}
+  
+  </body>
+</html>

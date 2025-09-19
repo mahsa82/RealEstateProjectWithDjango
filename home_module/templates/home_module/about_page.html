@@ -1,0 +1,209 @@
+{% extends 'shared/_layout.html' %}
+
+{% block title %}
+    درباره ما - {{ site_setting.site_name }}
+{% endblock %}
+
+{% block content %}
+   <main class="main" dir="rtl">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">درباره ما</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index_page' %}">خانه</a></li>
+            <li class="current">درباره ما</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- About Section -->
+    <section id="about" class="about section" dir="ltr">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+
+            <div class="hero-content text-center" data-aos="zoom-in" data-aos-delay="200">
+              <h2>{{ site_setting.title_aboutus }}</h2>
+              <p class="hero-description">{{ site_setting.description_aboutus }}</p>
+            </div>
+
+            <div class="dual-image-layout" data-aos="fade-up" data-aos-delay="300">
+              <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                  <div class="primary-image-wrap">
+                    <img src="{{ site_setting.image_outside.url }}" alt="ملک لوکس" class="img-fluid">
+                    <div class="floating-badge" data-aos="zoom-in" data-aos-delay="400">
+                      <div class="badge-content">
+                        <i class="bi bi-award"></i>
+                        <span>آژانس برتر</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="secondary-image-wrap">
+                     {% if senior_agent and senior_agent.image %}
+                        <img src="{{ senior_agent.image.url }}" alt="{{ senior_agent.name }}" class="img-fluid">
+                    {% else %}
+                        <img src="/assets/img/real-estate/agent-3.webp" alt="مشاور حرفه‌ای" class="img-fluid">
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="features-showcase" id="features" data-aos="fade-up" data-aos-delay="350">
+          <div class="row gy-4">
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-box" data-aos="flip-up" data-aos-delay="400">
+                <div class="feature-icon">
+                  <i class="bi bi-house-door"></i>
+                </div>
+                <div class="feature-content">
+                  <h4>فروش مسکونی</h4>
+                  <p>ارائه خدمات مشاوره و خرید و فروش انواع ملک‌های مسکونی شامل آپارتمان، ویلا و خانه‌های شخصی‌ساز در مناطق مختلف با بهترین قیمت بازار.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-box" data-aos="flip-up" data-aos-delay="450">
+                <div class="feature-icon">
+                  <i class="bi bi-building"></i>
+                </div>
+                <div class="feature-content" >
+                  <h4>املاک تجاری</h4>
+                  <p>خرید، فروش و اجاره واحدهای تجاری، اداری، مغازه و دفاتر کاری در بهترین موقعیت‌های شهری، مناسب برای سرمایه‌گذاری و راه‌اندازی کسب‌وکار.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-box" data-aos="flip-up" data-aos-delay="500">
+                <div class="feature-icon">
+                  <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <div class="feature-content">
+                  <h4>راهنمایی سرمایه‌گذاری</h4>
+                  <p>مشاوره تخصصی در زمینه سرمایه‌گذاری مطمئن در بازار املاک، تحلیل بازار و انتخاب بهترین گزینه متناسب با بودجه و هدف شما.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-box" data-aos="flip-up" data-aos-delay="550">
+                <div class="feature-icon">
+                  <i class="bi bi-shield-check"></i>
+                </div>
+                <div class="feature-content">
+                  <h4>پشتیبانی حقوقی</h4>
+                  <p>ارائه مشاوره و خدمات حقوقی تخصصی در زمینه معاملات ملکی، بررسی اسناد و قراردادها و اطمینان از صحت قانونی خرید و فروش املاک.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- End Features Showcase -->
+
+        <div class="metrics-section" data-aos="fade-up" data-aos-delay="400">
+          <div class="row justify-content-center">
+            <div class="col-lg-10">
+              <div class="metrics-wrapper">
+                <div class="row text-center">
+                  <div class="col-lg-3 col-6">
+                    <div class="metric-item" data-aos="zoom-in" data-aos-delay="450">
+                      <div class="metric-icon">
+                        <i class="bi bi-trophy"></i>
+                      </div>
+                      <div class="metric-value">
+                        <span data-purecounter-start="0" data-purecounter-end="{{ numbers_of_solds }}" data-purecounter-duration="2" class="purecounter"></span>+
+                      </div>
+                      <div class="metric-label">فروش‌های موفق</div>
+                    </div>
+                  </div>
+                  <div class="col-lg-3 col-6">
+                    <div class="metric-item" data-aos="zoom-in" data-aos-delay="500">
+                      <div class="metric-icon">
+                        <i class="bi bi-people"></i>
+                      </div>
+                      <div class="metric-value">
+                        <span data-purecounter-start="0" data-purecounter-end="{{ satisfied }}" data-purecounter-duration="2" class="purecounter"></span>%
+                      </div>
+                      <div class="metric-label">مشتریان راضی</div>
+                    </div>
+                  </div>
+                  <div class="col-lg-3 col-6">
+                    <div class="metric-item" data-aos="zoom-in" data-aos-delay="550">
+                      <div class="metric-icon">
+                        <i class="bi bi-calendar-check"></i>
+                      </div>
+                      <div class="metric-value">
+                        <span data-purecounter-start="0" data-purecounter-end="{{ site_setting.years_experiences }}" data-purecounter-duration="2" class="purecounter"></span>
+                      </div>
+                      <div class="metric-label">سال‌های فعالیت</div>
+                    </div>
+                  </div>
+                  <div class="col-lg-3 col-6">
+                    <div class="metric-item" data-aos="zoom-in" data-aos-delay="600">
+                      <div class="metric-icon">
+                        <i class="bi bi-award"></i>
+                      </div>
+                      <div class="metric-value">
+                          <span data-purecounter-start="0" data-purecounter-end="{{ site_setting.prices }}" data-purecounter-duration="2" class="purecounter"></span>+
+                      </div>
+                      <div class="metric-label">جوایز صنعت</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- End Metrics Section -->
+
+        <div class="testimonial-highlight" data-aos="fade-up" data-aos-delay="450">
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <div class="testimonial-card">
+                <div class="quote-icon">
+                  <i class="bi bi-chat-quote"></i>
+                </div>
+                <blockquote>
+                  {{ comment.text }}
+                </blockquote>
+                <div class="testimonial-author">
+                  <div class="author-image">
+                    <img src="{{ comment.user.avatar.url }}" alt="مشتری" class="img-fluid">
+                  </div>
+                  <div class="author-info">
+                    <h5>{{ comment.user.get_full_name }}</h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- End Testimonial Highlight -->
+
+        <div class="cta-section" data-aos="fade-up" data-aos-delay="500">
+          <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+              <h3>آماده یافتن ملک رویایی خود هستید؟</h3>
+              <p>برای مشاهده املاک روی دکمه مشاهده املاک و برای تماس با ما روی دکمه همین امروز شروع کنید کلیک کنید.</p>
+              <div class="action-buttons">
+                <a href="{% url 'contact_page' %}" class="btn btn-primary">همین امروز شروع کنید</a>
+                <a href="{% url 'property_module:property_list' %}" class="btn btn-secondary">مشاهده املاک</a>
+              </div>
+            </div>
+          </div>
+        </div><!-- End CTA Section -->
+
+      </div>
+
+    </section><!-- /About Section -->
+
+  </main>
+{% endblock %}

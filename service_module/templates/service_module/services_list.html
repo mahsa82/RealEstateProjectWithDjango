@@ -1,0 +1,95 @@
+{% extends 'shared/_layout.html' %}
+
+{% block title %}
+    خدمات - {{ site_setting.site_name }}
+{% endblock %}
+
+{% block content %}
+        <main class="main" dir="rtl">
+      <!-- Page Title -->
+      <div class="page-title light-background">
+        <div
+          class="container d-lg-flex justify-content-between align-items-center"
+        >
+          <h1 class="mb-2 mb-lg-0">خدمات</h1>
+          <nav class="breadcrumbs">
+            <ol>
+              <li><a href="{% url 'index_page' %}">خانه</a></li>
+              <li class="current">خدمات</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <!-- End Page Title -->
+
+      <!-- Services Section -->
+      <section id="services" class="services section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row gy-5">
+            {% for service in object_list %}
+            <div class="col-xl-6" data-aos="fade-right" data-aos-delay="200">
+              <div class="service-block">
+                <div class="service-content">
+                  <div class="service-number">
+                      {{ forloop.counter }}
+                  </div>
+                  <div class="service-info">
+                    <h4>{{ service.title }}</h4>
+                    <p>
+                        {{ service.short_description }}
+                    </p>
+                    <ul class="service-features">
+                        {% for feature in service.service_feature.all %}
+                      <li>
+                        <i class="bi bi-check-circle"></i>{{ feature.feature }}
+
+                      </li>
+                      {% endfor %}
+                    </ul>
+                    <a href="{{ service.url_button }}" class="service-btn">{{ service.title_button }} <i class="bi bi-arrow-left"></i>
+                    </a>
+                  </div>
+                </div>
+                <div class="service-image">
+                  <img
+                    src="{{ service.image.url }}"
+                    alt="خرید خانه رویایی"
+                    class="img-fluid"
+                  />
+                  <div class="image-overlay">
+                    <i class="bi bi-house-heart"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+            <!-- End Service Block -->
+
+
+          </div>
+
+          <div class="row">
+            <div class="col-lg-12" data-aos="fade-up" data-aos-delay="600">
+              <div class="cta-section">
+                <div class="cta-content">
+                  <h3>آماده حرکت هستید؟</h3>
+                  <p>
+                    با تیم مجرب ما ارتباط برقرار کنید و کشف کنید که چگونه
+                    می‌توانیم به شما در رسیدن به اهداف املاک و مستغلات کمک کنیم.
+                  </p>
+                  <div class="cta-buttons">
+                    <a href="{% url 'contact_page' %}" class="btn-primary">امروز با ما تماس بگیرید</a>
+                    <a href="tel:{{ site_setting.phone }}" class="btn-secondary">
+                      <i class="bi bi-telephone"></i> اکنون تماس بگیرید</a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- /Services Section -->
+    </main>
+
+{% endblock %}

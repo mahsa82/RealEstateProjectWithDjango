@@ -1,0 +1,295 @@
+{% extends 'shared/_layout.html' %}
+{% load poll_extras %}
+{% load jalali_tags %}
+
+{% block title %}
+    وبلاگ {{ object.title }} - {{ site_setting.site_name }}
+{% endblock %}
+
+{% block content %}
+    <main class="main" dir="rtl">
+      <!-- Page Title -->
+      <div class="page-title light-background">
+        <div
+          class="container d-lg-flex justify-content-between align-items-center">
+          <h1 class="mb-2 mb-lg-0">جزئیات وبلاگ</h1>
+          <nav class="breadcrumbs">
+            <ol>
+              <li><a href="{% url 'index_page' %}">صفحه اصلی</a></li>
+              <li><a href="{% url 'blog_list' %}">وبلاگ</a></li>
+              <li class="current">جزئیات وبلاگ</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <!-- End Page Title -->
+
+      <!-- Blog Details Section -->
+      <section id="blog-details" class="blog-details section">
+        <div class="container" data-aos="fade-up">
+          <article class="article">
+            <div class="article-header">
+              <div class="meta-categories" data-aos="fade-up">
+                  {% for category in post.selected_categories.all %}
+                <a href="" class="category">{{ category.title }}</a>
+                {% endfor %}
+              </div>
+              <h1 class="title" data-aos="fade-up" data-aos-delay="100">
+                {{ post.title }}
+              </h1>
+
+              <div class="article-meta" data-aos="fade-up" data-aos-delay="200">
+                <div class="author">
+                  <img
+                    src="{{ post.author.image.url }}"
+                    alt="نویسنده"
+                    class="author-img"
+                  />
+                  <div class="author-info">
+                    <h4>{{ post.author }} </h4>
+                    <span>{{ post.author.title }}</span>
+                  </div>
+                </div>
+                <div class="post-info">
+                  <span
+                    ><i class="bi bi-calendar4-week"></i> {{ post.create_date|show_my_jalali_date }}  </span
+                  >
+                  <span><i class="bi bi-clock"></i>{{ post.read_time }}دقیقه مطالعه</span>
+                  <span><i class="bi bi-chat-square-text"></i> {{ comments.count }} نظر</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-featured-image" data-aos="zoom-in">
+              <img
+                src="{{ post.image.url }}"
+                alt="تصویر"
+                class="img-fluid"
+              />
+            </div>
+
+            <div class="article-wrapper">
+                {% if post_toc %}
+              <aside class="table-of-contents" data-aos="fade-left">
+                <h3>فهرست مطالب</h3>
+                <nav>
+                  {{ post_toc|safe }}
+                </nav>
+              </aside>
+                {% endif %}
+              <div class="article-content">
+               {{ post_content_html|safe }}
+              </div>
+            </div>
+
+            <div class="article-footer" data-aos="fade-up">
+              <div class="share-article">
+                <h4>اشتراک‌گذاری این مقاله</h4>
+                <div class="share-buttons">
+                  <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ post.title }}" target="_blank" class="share-button twitter">
+                    <i class="bi bi-twitter-x"></i>
+                    <span>اشتراک در X</span>
+                  </a>
+
+                  <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" class="share-button facebook">
+                    <i class="bi bi-facebook"></i>
+                    <span>اشتراک در فیسبوک</span>
+                  </a>
+
+                  <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ request.build_absolute_uri }}&title={{ post.title }}" target="_blank" class="share-button linkedin">
+                    <i class="bi bi-linkedin"></i>
+                    <span>اشتراک در لینکدین</span>
+                  </a>
+
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- /Blog Details Section -->
+
+      <!-- Blog Comments Section -->
+      <section id="blog-comments" class="blog-comments section">
+          <div class="container" data-aos="fade-up" data-aos-delay="100">
+              <div class="blog-comments-4"> <div class="comments-header">
+                  <h3 class="title">دیدگاه</h3>
+                  <div class="comments-stats">
+                      <span class="count">{{ comments.count }}</span>
+                      <span class="label">نظرات</span>
+                  </div>
+              </div>
+                  <div class="comments-container">
+                      <!-- Comment -->
+                      {% for comment in comments %}
+                          <div class="comment-thread">
+                              <div class="comment-box">
+                                  <div class="comment-wrapper">
+                                      <div class="avatar-wrapper">
+                                          {% if comment.user.avatar %}
+                                              <img src="{{ comment.user.avatar.url }}" alt="آواتار" loading="lazy" />
+                                          {% else %}
+                                              <img src="/static/images/default.png" class="img-fluid rounded-circle" alt="آواتار پیش‌فرض"/>
+                                          {% endif %}
+                                          <span class="status-indicator"></span>
+                                      </div> <div class="comment-content">
+                                      <div class="comment-header">
+                                          <div class="user-info">
+                                              <h4>{{ comment.user }}</h4>
+                                              <span class="time-badge"> <i class="bi bi-clock"></i> {{ comment.create_date|show_jalali_date_time }} </span>
+                                          </div>
+                                          <div class="engagement">
+                                              <span class="likes" id="likes-count-{{ comment.id }}"> <i class="bi bi-heart"></i> {{ comment.get_likes_count }} </span>
+                                          </div>
+                                      </div>
+                                      <div class="comment-body">
+                                          <p> {{ comment.text }} </p>
+                                      </div>
+                                      <div class="comment-actions">
+                                        <button class="action-btn like-btn"
+                                                aria-label="Like comment"
+                                                data-url="{% url 'like_comment' comment.id %}">
+                                            <i class="bi bi-heart"></i> <span>لایک</span>
+                                        </button>
+                                          <button onclick="fillParentid({{ comment.id }})" class="action-btn reply-btn" aria-label="Reply to comment" > <i class="bi bi-chat"></i>
+                                              <span>پاسخ</span>
+                                          </button>
+                                      </div>
+                                  </div>
+                                  </div>
+                              </div>
+                              <!-- Replies Container -->
+                              <div class="replies-container">
+                                  {% for sub_comment in comment.blogcomment_set.all %}
+                                      <div class="comment-box reply">
+                                          <div class="comment-wrapper">
+                                              <div class="avatar-wrapper">
+                                                  {% if sub_comment.user.avatar %}
+                                                  <img src="{{ sub_comment.user.avatar.url }}" alt="آواتار" loading="lazy" />
+                                                  {% else %}
+                                                    <img src="{{ '/static/images/default.png' }}" class="img-fluid rounded-circle" alt="آواتار پیش‌فرض"/>
+                                                {% endif %}
+                                                  <span class="status-indicator"></span>
+                                              </div>
+                                              <div class="comment-content">
+                                                  <div class="comment-header">
+                                                      <div class="user-info">
+                                                          <h4>{{ sub_comment.user }}</h4>
+                                                          <span class="time-badge"> <i class="bi bi-clock"></i> {{ sub_comment.create_date|show_jalali_date_time }} </span>
+                                                      </div>
+                                                  </div>
+                                                  <div class="comment-body">
+                                                      <p> {{ sub_comment.text }} </p>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                      </div>
+                                      </div>
+                                  {% endfor %}
+                          </div>
+                          </div>
+                      {% endfor %}
+              </div>
+          </div>
+
+      </section>
+
+      <!-- Blog Comment Form Section -->
+    <section id="blog-comment-form" class="blog-comment-form section">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="form-header">
+      <h3>ثبت نظر</h3>
+      <p>نظر خود را بنویسید.</p>
+    </div>
+
+    <div id="comment_form">
+      <input type="hidden" id="parent_id" value="0">
+    </div>
+
+    <div class="row gy-3">
+      {% if request.user.is_authenticated %}
+        <div class="col-12">
+          <div class="input-group">
+            <label for="commentText">نظر شما *</label>
+            <textarea
+              name="blog_comment"
+              id="commentText"
+              rows="5"
+              placeholder="نظرات خود را اینجا بنویسید..."
+              required
+            ></textarea>
+          </div>
+        </div>
+        <div class="col-12 text-center">
+          <button onclick="sendBlogComment({{ post.id }})"
+                  type="button" class="btn btn-success">
+            ارسال نظر
+          </button>
+        </div>
+      {% else %}
+        <p class="text-center text-danger">
+          برای ارسال نظر ابتدا باید <a href="{% url 'login_page' %}">وارد شوید</a>.
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+      <!-- /Blog Comment Form Section -->
+
+    </main>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("JS Loaded ");
+
+    document.querySelectorAll(".like-btn").forEach(button => {
+        button.addEventListener("click", function(e) {
+            e.preventDefault();
+
+            let url = this.getAttribute("data-url");
+            console.log("Sending request to:", url);
+
+            fetch(url, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken"),
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("HTTP error " + response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log("Server response:", data);
+                let commentId = url.split("/").slice(-2, -1)[0]; // گرفتن id از url
+                let countSpan = document.getElementById(`likes-count-${commentId}`);
+                countSpan.innerHTML =
+                    `<i class="bi bi-heart${data.liked ? '-fill' : ''}"></i> ${data.likes_count}`;
+            })
+            .catch(err => console.error("Fetch error:", err));
+        });
+    });
+});
+
+// تابع گرفتن CSRF کوکی
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+        const cookies = document.cookie.split(";");
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + "=")) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+
+
+{% endblock %}

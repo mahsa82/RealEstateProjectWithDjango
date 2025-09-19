@@ -1,0 +1,57 @@
+<footer id="footer" class="footer accent-background">
+      <div class="container footer-top">
+        <div class="row gy-4">
+          <div class="col-lg-5 col-md-12 footer-about">
+            <a href="{% url 'index_page' %}" class="logo d-flex align-items-center">
+              <span class="sitename">{{ site_setting.site_name }}</span>
+            </a>
+            <p>
+              {{ site_setting.footer_description }}
+            </p>
+            <div class="social-links d-flex mt-4">
+              <a href="{{ site_setting.whatsapp }}"><i class="bi bi-whatsapp"></i></a>
+              <a href="{{ site_setting.facebook }}"><i class="bi bi-facebook"></i></a>
+              <a href="{{ site_setting.instagram }}"><i class="bi bi-instagram"></i></a>
+              <a href="{{ site_setting.linkedin }}"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+            {% for footer_link_box in footer_link_box %}
+          <div class="col-lg-2 col-6 footer-links">
+            <h4>{{ footer_link_box.title }}</h4>
+            <ul>
+                {% for link in footer_link_box.footerlink_set.all %}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              
+                {% endfor %}
+            </ul>
+          </div>
+            {% endfor %}
+          <div
+            class="col-lg-3 col-md-12 footer-contact text-center text-md-start"
+          >
+            <h4>تماس با ما</h4>
+            <p>{{ site_setting.address }}</p>
+            <p>ایران | قم</p>
+            <p class="mt-4"><strong>تلفن:</strong> <span>{{ site_setting.phone }}</span></p>
+            <p><strong>ایمیل:</strong> <span>{{ site_setting.email }}</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="container copyright text-center mt-4">
+        <p>
+          © <span>{{ site_setting.copy_right }} </span>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Scroll Top -->
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+      ><i class="bi bi-arrow-up-short"></i
+    ></a>
+
+    <!-- Preloader -->
+{#    <div id="preloader"></div>#}
+  

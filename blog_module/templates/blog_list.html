@@ -1,0 +1,298 @@
+{% extends 'shared/_layout.html' %}
+{% load poll_extras %}
+{% load jalali_tags %}
+
+{% block title %}
+    وبلاگ - {{ site_setting.site_name }}
+{% endblock %}
+
+{% block content %}
+<main class="main" dir="rtl">
+  <!-- Page Title -->
+  <div class="page-title light-background">
+    <div class="container d-lg-flex justify-content-between align-items-center">
+      <h1 class="mb-2 mb-lg-0">وبلاگ</h1>
+      <nav class="breadcrumbs">
+        <ol>
+          <li><a href="{% url 'index_page' %}">خانه</a></li>
+          <li class="current">وبلاگ</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+  <!-- End Page Title -->
+
+  <!-- Blog Hero Section -->
+  <section id="blog-hero" class="blog-hero section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="row g-4">
+        <!-- Main Content Area -->
+        <div class="col-lg-8">
+          <!-- Featured Article -->
+          <article class="featured-post position-relative mb-4" data-aos="fade-up">
+            {% if featured_post.image %}
+            <img src="{{ featured_post.image.url }}" alt="مقاله ویژه" class="img-fluid" />
+            {% endif %}
+            <div class="post-overlay">
+              <div class="post-content">
+                <div class="post-meta">
+                  {% for category in featured_post.selected_categories.all %}
+                    <span class="category">{{ category.title }}</span>
+                  {% endfor %}
+                  <span class="date">{{ featured_post.create_date|show_jalali_date_time }}</span>
+                </div>
+                <h2 class="post-title">
+                  <a href="{% url 'blog_detail' pk=featured_post.id %}">{{ featured_post.title }}</a>
+                </h2>
+                <p class="post-excerpt">{{ featured_post.short_description }}</p>
+                <div class="post-author">
+                  <span>توسط</span>
+                  <a href="{% url 'agent_profile' featured_post.author.slug %}">{{ featured_post.author }}</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Secondary Articles -->
+          <div class="row g-4">
+            {% for post in secondary_posts %}
+            <div class="col-md-6">
+              <article class="secondary-post" data-aos="fade-up">
+                {% if post.image %}
+                <div class="post-image">
+                  <img src="{{ post.image.url }}" alt="پست" class="img-fluid" />
+                </div>
+                {% endif %}
+                <div class="post-content">
+                  <div class="post-meta">
+                    {% for category in post.selected_categories.all %}
+                      <span class="category">{{ category.title }}</span>
+                    {% endfor %}
+                    <span class="date">{{ post.create_date|show_jalali_date }}</span>
+                  </div>
+                  <h3 class="post-title">
+                    <a href="{% url 'blog_detail' pk=post.id %}">{{ post.title }}</a>
+                  </h3>
+                  <div class="post-author">
+                    <span>توسط</span>
+                    <a href="{% url 'agent_profile' post.author.slug %}">{{ post.author }}</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        <!-- End Main Content Area -->
+
+        <!-- Sidebar with Tabs -->
+        <div class="col-lg-4">
+          <div class="news-tabs" data-aos="fade-up" data-aos-delay="200">
+            <ul class="nav nav-tabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  data-bs-toggle="tab"
+                  data-bs-target="#top-stories"
+                  type="button"
+                >
+                  مقالات ویژه
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  data-bs-toggle="tab"
+                  data-bs-target="#trending"
+                  type="button"
+                >
+                  مقالات پربازدید
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  data-bs-toggle="tab"
+                  data-bs-target="#latest"
+                  type="button"
+                >
+                  آخرین مقالات
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+              <!-- Top Stories Tab -->
+              <div class="tab-pane fade show active" id="top-stories">
+                {% for post in top_stories %}
+                <article class="tab-post">
+                  <div class="row g-0 align-items-center">
+                    <div class="col-4">
+                      {% if post.image %}
+                      <img src="{{ post.image.url }}" alt="پست" class="img-fluid" />
+                      {% endif %}
+                    </div>
+                    <div class="col-8">
+                      <div class="post-content">
+                        {% for category in post.selected_categories.all %}
+                          <span class="category">{{ category.title }}</span>
+                        {% endfor %}
+                        <h4 class="post-title">
+                          <a href="{% url 'blog_detail' pk=post.id %}">{{ post.title }}</a>
+                        </h4>
+                        <div class="post-author">
+                          توسط <a href="{% url 'agent_profile' post.author.slug %}">{{ post.author }}</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                {% endfor %}
+              </div>
+
+              <!-- Trending News Tab -->
+              <div class="tab-pane fade" id="trending">
+                {% for post in trending %}
+                <article class="tab-post">
+                  <div class="row g-0 align-items-center">
+                    <div class="col-4">
+                      {% if post.image %}
+                      <img src="{{ post.image.url }}" alt="پست" class="img-fluid" />
+                      {% endif %}
+                    </div>
+                    <div class="col-8">
+                      <div class="post-content">
+                        {% for category in post.selected_categories.all %}
+                          <span class="category">{{ category.title }}</span>
+                        {% endfor %}
+                        <h4 class="post-title">
+                          <a href="{% url 'blog_detail' pk=post.id %}">{{ post.title }}</a>
+                        </h4>
+                        <div class="post-author">
+                          توسط <a href="{% url 'agent_profile' post.author.slug %}">{{ post.author }}</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                {% endfor %}
+              </div>
+
+              <!-- Latest News Tab -->
+              <div class="tab-pane fade" id="latest">
+                {% for post in latest %}
+                <article class="tab-post">
+                  <div class="row g-0 align-items-center">
+                    <div class="col-4">
+                      {% if post.image %}
+                      <img src="{{ post.image.url }}" alt="پست" class="img-fluid" />
+                      {% else %}
+                      <img src="/static/assets/img/blog/blog-post-square-7.webp" alt="پست" class="img-fluid" />
+                      {% endif %}
+                    </div>
+                    <div class="col-8">
+                      <div class="post-content">
+                        {% for category in post.selected_categories.all %}
+                          <span class="category">{{ category.title }}</span>
+                        {% endfor %}
+                        <h4 class="post-title">
+                          <a href="{% url 'blog_detail' pk=post.id %}">{{ post.title }}</a>
+                        </h4>
+                        <div class="post-author">
+                          توسط <a href="{% url 'agent_profile' post.author.slug %}">{{ post.author }}</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- /Blog Hero Section -->
+
+  <!-- Blog Posts Section -->
+  <section id="blog-posts" class="blog-posts section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="row gy-4">
+        {% for blog in object_list %}
+        <div class="col-lg-4">
+          <article>
+            <div class="post-img">
+              {% if blog.image %}
+              <img src="{{ blog.image.url }}" alt="" class="img-fluid" />
+              {% endif %}
+            </div>
+
+            <p class="post-category">
+              {% for cat in blog.selected_categories.all %}
+                {{ cat.title }}{% if not forloop.last %}, {% endif %}
+              {% endfor %}
+            </p>
+
+            <h2 class="title">
+              <a href="{% url 'blog_detail' pk=blog.id %}">{{ blog.short_description }}</a>
+            </h2>
+
+            <div class="d-flex align-items-center">
+              {% if blog.author.image %}
+              <img src="{{ blog.author.image.url }}" alt="" class="img-fluid post-author-img flex-shrink-0" />
+              {% endif %}
+              <div class="post-meta">
+                <p class="post-author">{{ blog.author.name }}</p>
+                <p class="post-date">
+                  <time datetime="{{ blog.create_date|date:'Y-m-d' }}">{{ blog.create_date|show_my_jalali_date }}</time>
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+        {% endfor %}
+        <!-- End post list item -->
+      </div>
+    </div>
+  </section>
+  <!-- /Blog Posts Section -->
+
+  <!-- Pagination 2 Section -->
+  <section id="pagination-2" class="pagination-2 section">
+  <div class="container">
+    <nav class="d-flex justify-content-center" aria-label="Page navigation">
+      <ul>
+        {% if page_obj.has_previous %}
+        <li>
+          <a href="?page={{ page_obj.previous_page_number }}" aria-label="Previous page">
+            <i class="bi bi-arrow-left"></i>
+            <span class="d-none d-sm-inline">قبلی</span>
+          </a>
+        </li>
+        {% endif %}
+
+        {% for pagenumber in paginator.page_range %}
+          {% if page_obj.number == pagenumber %}
+            <li><a href="?page={{ pagenumber }}" class="active">{{ pagenumber }}</a></li>
+          {% else %}
+            <li><a href="?page={{ pagenumber }}">{{ pagenumber }}</a></li>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li>
+          <a href="?page={{ page_obj.next_page_number }}" aria-label="Next page">
+            <span class="d-none d-sm-inline">بعدی</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+  <!-- /Pagination 2 Section -->
+</main>
+{% endblock %}

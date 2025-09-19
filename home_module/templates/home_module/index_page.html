@@ -1,0 +1,745 @@
+{% extends 'shared/_layout.html' %}
+{% load poll_extras %}
+{% load jalali_tags %}
+{% block title %}خرید ویلا ، اپارتمان و زمین در قم {% endblock %}
+{% block content %}
+        <main class="main">
+      <!-- Hero Section -->
+      <section id="hero" class="hero section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="hero-wrapper">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="hero-content" data-aos="zoom-in" data-aos-delay="200">
+                  <div class="content-header">
+                    <span class="hero-label">
+                      <i class="bi bi-house-heart"></i>
+                      خانه‌های رویایی در انتظار شما
+                    </span>
+                    <h1>ملک ایده‌آل خود را با راهنمایی متخصصان پیدا کنید</h1>
+                    <p>
+                      ما با مشاوران خبره همواره در تلاش برای فراهم کردن بهترین گزینه ها برای شما هستیم.
+                    </p>
+                  </div>
+                  <div class="search-container" data-aos="fade-up" data-aos-delay="300">
+                    <div class="search-header">
+                      <h3>جستجوی ملک خود را آغاز کنید</h3>
+                      <p>هزاران آگهی تأییدشده را کشف کنید</p>
+                    </div>
+                      <form method="get" action="{% url 'property_module:property_list' %}" class="property-search-form">
+                        <div class="search-grid">
+                            <div class="search-field">
+                                <label for="search-city" class="field-label">موقعیت</label>
+                                <input type="text" id="search-city" name="city" placeholder="شهر را وارد کنید" required value="{{ request.GET.city|default:'' }}"/>
+                                <i class="bi bi-geo-alt field-icon"></i>
+                            </div>
+                        <div class="search-field">
+                            <label for="search-type" class="field-label">نوع ملک</label>
+                            <select id="search-type" name="type" required>
+                                <option value="">هر نوع</option>
+                                {% for property_type in property_types %}
+                                <option value="{{ property_type.name }}" {% if request.GET.type == property_type.name %}selected{% endif %}>{{ property_type.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <i class="bi bi-building field-icon"></i>
+                        </div>
+                        <div class="search-field">
+                            <label for="search-budget" class="field-label">محدوده بودجه</label>
+                            <select id="search-budget" name="max_price" required>
+                              <option value="">هر قیمتی</option>
+                              <option value="500000000" {% if request.GET.max_price == '500000000' %}selected{% endif %}>۰ - ۵۰۰ میلیون</option>
+                              <option value="1000000000" {% if request.GET.max_price == '1000000000' %}selected{% endif %}>۵۰۰ میلیون - ۱ میلیارد</option>
+                              <option value="1000000001" {% if request.GET.max_price == '1000000001' %}selected{% endif %}>۱ میلیارد به بالا</option>
+                            </select>
+                            <i class="bi bi-currency-dollar field-icon"></i>
+                        </div>
+                        <div class="search-field">
+                            <label for="search-rooms" class="field-label">اتاق‌های خواب</label>
+                            <select id="search-rooms" name="bedrooms">
+                                <option value="">هر تعداد</option>
+                                <option value="1" {% if request.GET.bedrooms == '1' %}selected{% endif %}>۱ اتاق</option>
+                                <option value="2" {% if request.GET.bedrooms == '2' %}selected{% endif %}>۲ اتاق</option>
+                                <option value="3" {% if request.GET.bedrooms == '3' %}selected{% endif %}>۳ اتاق</option>
+                                <option value="4" {% if request.GET.bedrooms == '4' %}selected{% endif %}>۴+ اتاق</option>
+                            </select>
+                            <i class="bi bi-door-open field-icon"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="search-btn">
+                        <i class="bi bi-search"></i>
+                        <span>جستجوی املاک</span>
+                    </button>
+                </form>
+                  </div>
+                  <div class="achievement-grid" data-aos="fade-up" data-aos-delay="400">
+                    <div class="achievement-item">
+                      <div class="achievement-number">
+                        <span data-purecounter-start="0" data-purecounter-end="{{ numbers_of_properties }}" data-purecounter-duration="1" class="purecounter"></span>+
+                      </div>
+                      <span class="achievement-text">آگهی‌های فعال</span>
+                    </div>
+                    <div class="achievement-item">
+                      <div class="achievement-number">
+                        <span data-purecounter-start="0" data-purecounter-end="{{ numbers_of_agents }}" data-purecounter-duration="1" class="purecounter"></span>+
+                      </div>
+                      <span class="achievement-text">مشاوران متخصص</span>
+                    </div>
+                    <div class="achievement-item">
+                      <div class="achievement-number">
+                        <span data-purecounter-start="0" data-purecounter-end="{{ success_rate }}" data-purecounter-duration="1" class="purecounter"></span>%
+                      </div>
+                      <span class="achievement-text">نرخ موفقیت</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+                  <div class="visual-container">
+                    <div class="featured-property">
+                      <img src="{{ special_property.featured_image.url }}" alt="ملک ویژه" class="img-fluid"/>
+                      <div class="property-info">
+                        <div class="property-price">{{ special_property.price|three_digits_currency}} </div>
+                        <div class="property-details">
+                          <span><i class="bi bi-geo-alt"></i>{{ special_property.address }}</span>
+                          <span
+                            ><i class="bi bi-house"></i> {{ special_property.bedrooms }} خواب، {{ special_property.bathrooms }} حمام</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                    <div class="overlay-images">
+                      <div class="overlay-img overlay-1">
+                        <img src="{{ random_images.0.image.url }}" alt="نمای داخلی" class="img-fluid"/>
+                      </div>
+                      <div class="overlay-img overlay-2">
+                        <img src="{{ random_images.1.image.url }}" alt="نمای بیرونی" class="img-fluid"/>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home About Section -->
+      <section id="home-about" class="home-about section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row gy-5">
+            <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
+              <div class="image-gallery">
+                <div class="primary-image">
+                  <img
+                    src="{{ about_us.image_outside.url }}" alt="ملک مدرن" class="img-fluid"/>
+                  <div class="experience-badge">
+                    <div class="badge-content">
+                      <div class="number">
+                        <span data-purecounter-start="0" data-purecounter-end="{{ about_us.years_experiences }}" data-purecounter-duration="1" class="purecounter"></span>+
+                      </div>
+                      <div class="text">سال<br />تجربه</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="secondary-image">
+                  <img src="{{ about_us.image_inside.url }}" alt="داخلی لوکس" class="img-fluid"/>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7" data-aos="fade-left" data-aos-delay="300">
+              <div class="content">
+                <div class="section-header">
+                  <span class="section-label">درباره شرکت ما</span>
+                  <h2>{{ about_us.title_aboutus }}</h2>
+                </div>
+                <p>
+                  {{ about_us.short_description }}
+                </p>
+                <div class="achievements-list">
+                  <div class="achievement-item">
+                    <div class="achievement-icon">
+                      <i class="bi bi-house-door"></i>
+                    </div>
+                    <div class="achievement-content">
+                      <h4>
+                        <span data-purecounter-start="0" data-purecounter-end="{{ successful_properties }}" data-purecounter-duration="2" class="purecounter"></span>+ املاک فروخته‌شده
+                      </h4>
+                      <p>معاملات موفق انجام‌شده</p>
+                    </div>
+                  </div>
+                  <div class="achievement-item">
+                    <div class="achievement-icon">
+                      <i class="bi bi-people"></i>
+                    </div>
+                    <div class="achievement-content">
+                      <h4>
+                        <span data-purecounter-start="0" data-purecounter-end="{{ satisfied }}" data-purecounter-duration="1" class="purecounter"></span>% رضایت مشتری
+                      </h4>
+                      <p>مشتریان راضی ما را توصیه می‌کنند</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="action-section">
+                  <a href="{% url 'about_page' %}" class="btn-cta">
+                    <span>داستان ما را کشف کنید</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                  <div class="contact-info">
+                    <div class="contact-icon">
+                      <i class="bi bi-telephone"></i>
+                    </div>
+                    <div class="contact-details">
+                      <span>امروز با ما تماس بگیرید</span>
+                      <strong>{{ about_us.phone }}</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Properties Section -->
+      <section id="featured-properties" class="featured-properties section">
+        <div class="container section-title" data-aos="fade-up">
+          <h2>املاک ویژه</h2>
+          <p>ما بهترین گزینه‌های ملکی را برای شما فراهم می‌کنیم.</p>
+        </div>
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row gy-5">
+            <div class="col-lg-8">
+              <div class="featured-property-main" data-aos="zoom-in" data-aos-delay="200">
+                <div class="property-hero">
+                  <img src="{{ special_property.featured_image.url }}" alt="عمارت لوکس" class="img-fluid"/>
+                  <div class="property-overlay">
+                      {% for status in special_property.status.all %}
+                    <div class="property-badge-main premium">
+                    {{ status.name  }}
+                    </div>
+                      {% endfor %}
+                    <div class="property-stats">
+                      <div class="stat-item">
+                        <i class="bi bi-house-door"></i>
+                        <span>{{ special_property.bedrooms }} اتاق خواب</span>
+                      </div>
+                      <div class="stat-item">
+                        <i class="bi bi-droplet-fill"></i>
+                        <span>{{ special_property.bathrooms }} حمام</span>
+                      </div>
+                      <div class="stat-item">
+                        <i class="bi bi-arrows-move"></i>
+                        <span>{{ special_property.area }} متر مربع</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="property-hero-content">
+                  <div class="property-header">
+                    <div class="property-info">
+                      <h2>
+                        <a href="{% url 'property_module:property_detail' special_property.slug %}">{{ special_property.title }}</a>
+                      </h2>
+                      <div class="property-address">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <span>{{ special_property.address }}</span>
+                      </div>
+                    </div>
+                    <div class="property-price-main">{{ special_property.price|three_digits_currency }}</div>
+                  </div>
+                  <p class="property-description">
+                    {{ special_property.short_description }}
+                  </p>
+                  <div class="property-actions-main">
+                    <a href="{% url 'property_module:property_detail' special_property.slug %}" class="btn-primary-custom">مشاهده جزئیات</a>
+                    <a href="{% url 'property_module:property_detail' special_property.slug %}" class="btn-outline-custom">مشاهده گالری</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+                {% for property in new_property %}
+              <div class="properties-sidebar">
+                <div class="sidebar-property-card" data-aos="fade-left" data-aos-delay="300">
+                  <div class="sidebar-property-image">
+                    <img src="{{ property.featured_image.url }}" alt="کاندو مدرن" class="img-fluid"/>
+                      {% for status in property.status.all %}
+                    <div class="sidebar-property-badge new">{{ status.name }}</div>
+                       {% endfor %}
+                  </div>
+                  <div class="sidebar-property-content">
+                    <h4>
+                      <a href="{% url 'property_module:property_detail' property.slug %}">{{ property.title }}</a>
+                    </h4>
+                    <div class="sidebar-location">
+                      <i class="bi bi-pin-map"></i>
+                      <span>{{ property.address }}</span>
+                    </div>
+                    <div class="sidebar-specs">
+                      <span><i class="bi bi-house"></i> {{ property.bedrooms }} اتاق خواب</span>
+                      <span><i class="bi bi-droplet"></i> {{property.bathrooms}} حمام</span>
+                      <span><i class="bi bi-rulers"></i> {{property.area}} متر مربع</span>
+                    </div>
+                    <div class="sidebar-price-row">
+                      <div class="sidebar-price ">
+                          {% if property.discount_price %}
+                              {{ property.discount_price|three_digits_currency }}
+                               <span class="old-price">
+                                  {{ property.price|three_digits_currency }}
+                               </span>
+                               {% if property.is_rental %}
+                               /ماه{{ property.price_in_month|three_digits_currency }}
+                               {% endif %}
+                          {% else %}
+                                {{ property.price|three_digits_currency }}
+                          {% endif %}
+                      </div>
+                      <a href="{% url 'property_module:property_detail' property.slug %}" class="sidebar-btn">مشاهده</a>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+          {% endfor %}
+            </div>
+          </div>
+          <div class="row gy-4 mt-4">
+              {% for property in random_properties %}
+            <div class="col-xl-6" data-aos="fade-up" data-aos-delay="600">
+              <div class="property-card-horizontal">
+                <div class="property-image-horizontal">
+                  <img src="{{ property.featured_image.url }}" alt="پنت‌هاوس" class="img-fluid"/>
+                  {% for status in property.status.all %}
+                    <div class="sidebar-property-badge hot">{{ status.name }}</div>
+                  {% endfor %}
+                </div>
+                <div class="property-content-horizontal">
+                  <h3>
+                    <a href="{% url 'property_module:property_detail' property.slug %}">{{ property.title }}</a>
+                  </h3>
+                  <div class="property-location-horizontal">
+                    <i class="bi bi-geo-alt"></i>
+                    <span>{{ property.address }}</span>
+                  </div>
+                  <div class="property-features">
+                    <span class="feature"
+                      ><i class="bi bi-house"></i> {{ property.bedrooms }} اتاق خواب</span>
+                    <span class="feature"
+                      ><i class="bi bi-droplet"></i> {{ property.bathrooms }} حمام</span>
+                    <span class="feature"
+                      ><i class="bi bi-rulers"></i> {{ property.area }} متر مربع</span>
+                  </div>
+                  <p>
+                    {{ property.short_description }}
+                  </p>
+                  <div class="property-footer-horizontal">
+                    <div class="property-price-horizontal">
+                    {% if property.discount_price %}
+                              {{ property.discount_price|three_digits_currency}}
+                               <span class="old-price">
+                                  {{ property.price|three_digits_currency }}
+                               </span>
+                               {% if property.is_rental %}
+                               /ماه{{ property.price_in_month|three_digits_currency}}
+                               {% endif %}
+                          {% else %}
+                                {{ property.price|three_digits_currency}}
+                          {% endif %}
+                    </div>
+                    <a href="{% url 'property_module:property_detail' property.slug %}" class="btn-view-horizontal">مشاهده جزئیات</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+              {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Services Section -->
+      <section id="featured-services" class="featured-services section">
+        <div class="container section-title" data-aos="fade-up">
+          <h2>خدمات ویژه</h2>
+          <p>ما خدمات متنوعی برای یافتن بهترین املاک ارائه می‌دهیم.</p>
+        </div>
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row g-4">
+          {% for service in services %}
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+              <div class="service-card">
+                <div class="service-icon">
+                  <i class="bi bi-search"></i>
+                </div>
+                <div class="service-info">
+                  <h3><a href="{{ service.url_button }}">{{ service.title }}</a></h3>
+                  <p>
+                     {{ service.short_description }}
+                  </p>
+                  <ul class="service-highlights">
+                    {% for feature in service.service_feature.all %}
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>{{ feature.feature }}
+
+                      </li>
+                      {% endfor %}
+                  </ul>
+                  <a href="{{ service.url_button }}" class="service-link">
+                    <span>{{ service.title_button }}</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                  </a>
+                </div>
+                <div class="service-visual">
+                  <img
+                    src="{{ service.image.url }}"
+                    class="img-fluid"
+                    alt="جستجوی ملک"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Featured Agents Section -->
+      <section id="featured-agents" class="featured-agents section">
+        <div class="container section-title" data-aos="fade-up">
+          <h2>نمایندگان ویژه</h2>
+          <p>تیم حرفه‌ای ما آماده کمک به شماست.</p>
+        </div>
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row gy-4 justify-content-center">
+              {% for agent in agents %}
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+              <div class="featured-agent">
+                <div class="agent-wrapper">
+                  <div class="agent-photo">
+                    <img src="{{ agent.image.url}}" alt="نماینده ویژه" class="img-fluid"/>
+                    <div class="overlay-info">
+                      <div class="contact-actions">
+                        <a href="tel:{{ agent.phone }}" class="contact-btn phone" title="اکنون تماس بگیرید">
+                          <i class="bi bi-telephone-fill"></i>
+                        </a>
+                        <a href="mailto:{{ agent.email }}" class="contact-btn email" title="ارسال ایمیل">
+                          <i class="bi bi-envelope-fill"></i>
+                        </a>
+                      </div>
+                    </div>
+                    {% if agent.feature %}
+                <div class="badge-overlay">
+                  <span class="achievement-badge">{{ agent.feature }}</span>
+                </div>
+                {% endif %}
+                  </div>
+                  <div class="agent-details">
+                    <h4>{{ agent.name }}</h4>
+                    <span class="position">{{ agent.title }}</span>
+                    <div class="location-info">
+                      <i class="bi bi-geo-alt-fill"></i>
+                      <span>{{ agent.location }}</span>
+                    </div>
+                    <div class="expertise-tags">
+                    {% if agent.specialization.all %}
+                        {% for spec in agent.specialization.all %}
+                        <span class="tag">{{ spec.name }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <span class="specialty-tag">بدون تخصص</span>
+                    {% endif %}
+
+                    </div>
+                    <a href="{% url 'agent_profile' agent.slug %}" class="view-profile">مشاهده پروفایل</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+          </div>
+
+          <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="500">
+            <a href="{% url 'agents_list' %}" class="discover-all-agents">
+              <span>کشف همه نمایندگان</span>
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section id="testimonials" class="testimonials section light-background">
+        <div class="container section-title" data-aos="fade-up">
+          <h2>نظرات مشتریان</h2>
+          <p>نظرات مشتریان ما درباره خدمات ما</p>
+        </div>
+        <div class="container">
+          <div class="testimonial-grid">
+              {% for comment in satisfied_comments %}
+            <div class="testimonial-item" data-aos="zoom-in" data-aos-delay="100">
+              <div class="testimonial-card">
+                <div class="testimonial-header">
+                  <div class="testimonial-image">
+                      {% if comment.user.avatar %}
+                          <img src="{{ comment.user.avatar.url }}" class="img-fluid" alt="نظرات"/>
+                      {% else %}
+                          <img src="{{ '/static/images/default.png' }}" class="img-fluid rounded-circle" alt="آواتار پیش‌فرض"/>
+                      {% endif %}
+                  </div>
+                  <div class="testimonial-meta">
+                    <h3>{{ comment.user }}</h3>
+                    <h4>مشتری</h4>
+                    <div class="company-logo">
+                      <i class="bi bi-building"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="testimonial-body">
+                  <i class="bi bi-chat-quote-fill quote-icon"></i>
+                  <p>
+                    {{ comment.text }}
+                  </p>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Us Section -->
+      <section id="why-us" class="why-us section">
+        <div class="container section-title" data-aos="fade-up">
+          <h2>چرا ما</h2>
+          <p>دلایل انتخاب ما برای نیازهای املاک شما</p>
+        </div>
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row gy-4">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+              <div class="content">
+                <h3>چرا ما را انتخاب کنید؟</h3>
+                <p>
+                  با بیش از دو دهه تجربه در بازار املاک، ما شهرت خود را بر اساس
+                  اعتماد، تخصص و نتایج استثنایی بنا کرده‌ایم.
+                </p>
+                <div class="features-list">
+                  <div class="feature-item d-flex align-items-center mb-3">
+                    <div class="icon-wrapper me-3">
+                      <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <div>
+                      <h5>تخصص بازار محلی</h5>
+                      <p>
+                        دانش عمیق از محله‌ها، روند قیمت‌ها و شرایط بازار در
+                        منطقه شما.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="feature-item d-flex align-items-center mb-3">
+                    <div class="icon-wrapper me-3">
+                      <i class="bi bi-shield-check"></i>
+                    </div>
+                    <div>
+                      <h5>آگهی‌های تأییدشده</h5>
+                      <p>هر ملک قبل از ثبت به‌دقت بررسی و تأیید می‌شود.</p>
+                    </div>
+                  </div>
+                  <div class="feature-item d-flex align-items-center mb-3">
+                    <div class="icon-wrapper me-3">
+                      <i class="bi bi-headset"></i>
+                    </div>
+                    <div>
+                      <h5>پشتیبانی ۲۴/۷</h5>
+                      <p>
+                        تیم پشتیبانی ما به‌صورت شبانه‌روزی آماده کمک به شماست.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="feature-item d-flex align-items-center mb-3">
+                    <div class="icon-wrapper me-3">
+                      <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <div>
+                      <h5>سابقه اثبات‌شده</h5>
+                      <p>بیش از {{ numbers_of_solds }} معامله موفق و {{ satisfied }}٪ رضایت مشتری.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="cta-buttons mt-4">
+                  <a href="{% url 'about_page' %}" class="btn btn-primary me-3">بیشتر درباره ما بدانید</a>
+                  <a href="tel:{{ about_us.phone }}" class="btn btn-outline-primary">تماس با تیم ما</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+              <div class="stats-section">
+                <div class="row gy-4">
+                  <div class="col-md-6">
+                    <div class="stat-card text-center">
+                      <div class="stat-icon mb-3">
+                        <i class="bi bi-house-door"></i>
+                      </div>
+                      <div class="stat-number">
+                        <span data-purecounter-start="0" data-purecounter-end="{{ numbers_of_solds }}" data-purecounter-duration="2" class="purecounter"></span>+
+                      </div>
+                      <div class="stat-label">خانه‌های فروخته‌شده</div>
+                      <p>معاملات موفق در انواع املاک و محدوده‌های قیمتی.</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="stat-card text-center">
+                      <div class="stat-icon mb-3">
+                        <i class="bi bi-people"></i>
+                      </div>
+                      <div class="stat-number">
+                        <span data-purecounter-start="0" data-purecounter-end="{{ satisfied }}" data-purecounter-duration="2" class="purecounter"></span>%
+                      </div>
+                      <div class="stat-label">رضایت مشتری</div>
+                      <p>کیفیت خدمات استثنایی با رتبه‌بندی مشتریان راضی.</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="stat-card text-center">
+                      <div class="stat-icon mb-3">
+                        <i class="bi bi-clock-history"></i>
+                      </div>
+                      <div class="stat-number">
+                        <span data-purecounter-start="0" data-purecounter-end="{{ about_us.years_experiences }}" data-purecounter-duration="2" class="purecounter"></span>+
+                      </div>
+                      <div class="stat-label">سال تجربه</div>
+                      <p>دو دهه تخصص در پیمایش شرایط متغیر بازار.</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="stat-card text-center">
+                      <div class="stat-icon mb-3">
+                        <i class="bi bi-award"></i>
+                      </div>
+                      <div class="stat-number">
+                        <span data-purecounter-start="0" data-purecounter-end="{{ about_us.prices }}" data-purecounter-duration="2" class="purecounter"></span>+
+                      </div>
+                      <div class="stat-label">جوایز صنعت</div>
+                      <p>تقدیر برای تعالی در خدمات املاک و رضایت مشتری.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call To Action Section -->
+      <section class="call-to-action-1 call-to-action section" id="call-to-action">
+        <div class="cta-bg" style="
+            background-image: url('/static/assets/img/real-estate/showcase-3.webp');
+          "></div>
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row justify-content-center">
+            <div class="col-xl-6 col-lg-8">
+              <div class="cta-content text-center">
+                <h2>آیا برای یافتن ملک رویایی خود نیاز به کمک دارید؟</h2>
+                <p>
+                  ما آماده‌ایم تا شما را در مسیر یافتن خانه ایده‌آل همراهی کنیم.
+                </p>
+                <div class="cta-buttons">
+                  <a href="tel:{{ about_us.phone }}" class="btn btn-primary"
+                    >امروز با ما تماس بگیرید</a
+                  >
+                  <a href="{% url 'contact_page' %}" class="btn btn-outline">برنامه‌ریزی تماس</a>
+                </div>
+                <div class="cta-features">
+                  <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+                    <i class="bi bi-telephone-fill"></i>
+                    <span>مشاوره رایگان</span>
+                  </div>
+                  <div class="feature-item" data-aos="fade-up" data-aos-delay="250">
+                    <i class="bi bi-clock-fill"></i>
+                    <span>پشتیبانی ۲۴/۷</span>
+                  </div>
+                  <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+                    <i class="bi bi-shield-check-fill"></i>
+                    <span>کارشناسان مورد اعتماد</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Blog Posts Section -->
+      <section id="recent-blog-posts" class="recent-blog-posts section">
+        <div class="container section-title" data-aos="fade-up">
+          <h2>پست‌های اخیر وبلاگ</h2>
+          <p>آخرین اخبار و مقالات ما در حوزه املاک</p>
+        </div>
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row">
+            <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+                {% for blog in special_blogs %}
+              <article class="featured-post">
+                <div class="featured-img">
+                  <img src="{{ blog.image.url }}" alt="" class="img-fluid" loading="lazy"/>
+                  <div class="featured-badge">ویژه</div>
+
+                </div>
+                <div class="featured-content">
+                  <div class="post-header">
+                    <p class="category">
+                      {% for cat in blog.selected_categories.all %}
+                            {{ cat.title }}{% if not forloop.last %}, {% endif %}
+                       {% endfor %}
+                    </p>
+                    <span class="post-date"><time datetime="{{ blog.create_date|date:'Y-m-d' }}">{{ blog.create_date|show_my_jalali_date }}</time></span>
+                  </div>
+                  <h2 class="post-title">
+                    <a href="{% url 'blog_detail' pk=blog.id %}">{{ blog.title }}</a>
+                  </h2>
+                  <p class="post-excerpt">
+                    {{ blog.short_description }}
+                  </p>
+                  <div class="post-footer">
+                    <div class="author-info">
+                      <img src="{{ blog.author.image.url }}" alt="" class="author-avatar"/>
+                      <div class="author-details">
+                        <span class="author-name">{{ blog.author }}</span>
+                        <span class="read-time">{{ blog.read_time }} دقیقه مطالعه</span>
+                      </div>
+                    </div>
+                    <a href="{% url 'blog_detail' pk=blog.id %}" class="read-more">ادامه مطلب</a>
+                  </div>
+                </div>
+              </article>
+                {% endfor %}
+            </div>
+            <div class="col-lg-4">
+                {% for blog in random_blogs %}
+              <article class="recent-post" data-aos="fade-up" data-aos-delay="200">
+                <div class="recent-img">
+                  <img src="{{ blog.image.url }}" alt="" loading="lazy" class="img-fluid"/>
+                </div>
+                <div class="recent-content">
+                    {% for cat in blog.selected_categories.all %}
+                    <p class="category">
+                            {{ cat.title }}
+                    </p>
+                        {% endfor %}
+                  <h3 class="recent-title">
+                    <a href="{% url 'blog_detail' pk=blog.id %}">{{ blog.title }}</a>
+                  </h3>
+                  <div class="recent-meta">
+                    <span class="author">توسط {{ blog.author }}</span>
+                    <span class="date"><time datetime="{{ blog.create_date|date:'Y-m-d' }}">{{ blog.create_date|show_my_jalali_date }}</time></span>
+                  </div>
+                </div>
+              </article>
+                {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+{% endblock %}

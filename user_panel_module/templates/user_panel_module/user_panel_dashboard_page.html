@@ -1,0 +1,53 @@
+{% extends 'shared/_layout.html' %}
+{% load render_partial %}
+{% load poll_extras %}
+{% load jalali_tags %}
+
+{% block title %}
+    داشبورد کاربری
+{% endblock %}
+
+{% block content %}
+    <div class="container mt-5">
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm p-3 rounded-3">
+                <div class="text-center">
+                    {% if user.avatar %}
+                        <img src="{{ user.avatar.url }}" class="img-fluid rounded-circle mb-3" style="width: 120px; height: 120px; object-fit: cover;"/>
+                    {% else %}
+                        <img src="{{ '/static/images/default.png' }}" alt="پروفایل کاربر" class="img-fluid rounded-circle mb-3" style="width: 120px; height: 120px; object-fit: cover;"/>
+                    {% endif %}
+
+
+                    <h5 class="fw-bold">{{ user.get_full_name|default:user.username }}</h5>
+                    <p class="text-muted small mb-1">{{ user.email }}</p>
+                    <p class="text-muted small">تاریخ عضویت: {{ user.date_joined|show_my_jalali_date }}</p>
+                </div>
+                <hr>
+
+                {% render_partial 'user_panel_module.views.user_panel_menu_component' %}
+            </div>
+        </div>
+
+
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4 rounded-3">
+                <h4 class="fw-bold mb-3">پنل کاربری</h4>
+                <p>خوش اومدی! اینجا مرکز مدیریت حسابته؛ می‌تونی پروفایلت رو ویرایش کنی،
+آگهی‌هایی که ثبت کردی رو ببینی و تنظیمات مورد نیازت رو انجام بدی.</p>
+
+
+
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">نام کاربری: <span class="fw-bold">{{ user.username }}</span></li>
+                    <li class="list-group-item">ایمیل: <span class="fw-bold">{{ user.email }}</span></li>
+                    <li class="list-group-item">آخرین ورود: <span class="fw-bold">{{ user.last_login|show_jalali_date_time }}</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

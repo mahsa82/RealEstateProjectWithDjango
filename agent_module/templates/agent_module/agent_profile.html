@@ -1,0 +1,225 @@
+{% extends 'shared/_layout.html' %}
+
+{% block title %}پروفایل {{ agent.name }} - {{ site_setting.site_name }}{% endblock %}
+
+{% block content %}
+<main class="main" dir="rtl">
+  <!-- Page Title -->
+  <div class="page-title light-background">
+    <div class="container d-lg-flex justify-content-between align-items-center">
+      <h1 class="mb-2 mb-lg-0">پروفایل {{ agent.name }}</h1>
+      <nav class="breadcrumbs">
+        <ol>
+          <li><a href="{% url 'index_page' %}">خانه</a></li>
+          <li class="current">پروفایل مشاور</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+  <!-- End Page Title -->
+
+  <!-- Agent Profile Section -->
+  <section id="agent-profile" class="agent-profile section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <!-- Hero Profile Header -->
+      <div class="row align-items-center mb-5">
+        <div class="col-lg-4" data-aos="fade-right" data-aos-delay="150">
+          <div class="agent-photo-wrapper">
+            <img src="{{ agent.image.url}}" alt="{{ agent.name }}" class="img-fluid agent-photo"/>
+            {% if agent.feature %}
+            <div class="agent-badge">
+              <i class="bi bi-star-fill"></i>
+              <span>{{ agent.feature}}</span>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="col-lg-8" data-aos="fade-left" data-aos-delay="200">
+          <div class="agent-info">
+            <h1 class="agent-name">{{ agent.name }}</h1>
+            <p class="agent-title">{{ agent.title }}</p>
+            <p class="agent-tagline">{{ agent.tagline|default:"یافتن خانه رویایی شما با بهترین مشاوره" }}</p>
+            <div class="contact-info-hero">
+              <div class="contact-item">
+                <i class="bi bi-telephone-fill"></i>
+                <span dir="ltr">{{ agent.phone }}</span>
+              </div>
+              <div class="contact-item">
+                <i class="bi bi-envelope-fill"></i>
+                <span dir="ltr">{{ agent.email }}</span>
+              </div>
+              <div class="contact-item">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>{{ agent.location }}</span>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <a href="tel:{{ agent.phone }}" class="btn btn-primary">اکنون تماس بگیرید</a>
+              <a href="{% url 'agent_property_list' agent.slug %}" class="btn btn-outline">مشاهده املاک من</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Bio & Specialties -->
+      <div class="row mb-5" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-lg-4 mb-4">
+          <div class="sidebar-info">
+            <div class="contact-card">
+              <h4>تماس با ما</h4>
+              <div class="contact-details">
+                <div class="contact-detail">
+                  <i class="bi bi-telephone"></i>
+                  <div>
+                    <strong>تلفن</strong>
+                    <p dir="ltr">{{ agent.phone }}</p>
+                  </div>
+                </div>
+                <div class="contact-detail">
+                  <i class="bi bi-envelope"></i>
+                  <div>
+                    <strong>ایمیل</strong>
+                    <p dir="ltr">{{ agent.email }}</p>
+                  </div>
+                </div>
+                <div class="contact-detail">
+                  <i class="bi bi-geo-alt"></i>
+                  <div>
+                    <strong>دفتر</strong>
+                    <p>{{ agent.location }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="social-links">
+                <a href="{{ agent.linkedin }}"><i class="bi bi-linkedin"></i></a>
+                <a href="{{ agent.facebook }}"><i class="bi bi-facebook"></i></a>
+                <a href="{{ agent.instagram }}"><i class="bi bi-instagram"></i></a>
+                <a href="{{ agent.whatsapp }}"><i class="bi bi-whatsapp"></i></a>
+              </div>
+            </div>
+            <div class="specialties-card">
+              <h4>تخصص‌ها</h4>
+              <div class="specialty-tags">
+                {% if agent.specialization.all %}
+                    {% for spec in agent.specialization.all %}
+                        <span class="specialty-tag">{{ spec.name }}</span>
+                    {% endfor %}
+                {% else %}
+                    <span class="specialty-tag">بدون تخصص</span>
+                {% endif %}
+              </div>
+            </div>
+            <div class="certifications-card">
+                <h4>گواهینامه‌ها</h4>
+            {% if agent.has_crs or agent.has_gri or agent.has_cert %}
+                {% if agent.has_crs %}
+                <div class="cert-item">
+                  <i class="bi bi-award-fill"></i>
+                  <span>متخصص مسکونی معتبر (CRS)</span>
+                </div>
+                {% endif %}
+                {% if agent.has_gri %}
+                <div class="cert-item">
+                   <i class="bi bi-shield-check"></i>
+                   <span> فارغ التحصیل {{ agent.has_gri }} </span>
+                </div>
+                {% endif %}
+                {% if agent.has_cert %}
+                <div class="cert-item">
+                  <i class="bi bi-house-fill"></i>
+                  <span>متخصص {{ agent.has_cert }}</span>
+                </div>
+                {% endif %}
+            {% else %}
+                <p>هیچ گواهینامه‌ای ثبت نشده است.</p>
+            {% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="bio-content">
+            <h3>درباره {{ agent.name }}</h3>
+            <p>{{ agent.bio|default:"اطلاعات بیوگرافی در دسترس نیست." }}</p>
+            <h4>رویکرد من</h4>
+            <p>{{ agent.approaches|default:"رویکرد حرفه‌ای و مشتری‌محور برای یافتن بهترین املاک" }}</p>
+            <div class="achievements">
+  <h4>دستاوردهای اخیر</h4>
+  {% if agent.achievements.all %}
+  {% for achievement in agent.achievements.all %}
+    <li><i></i> {{ achievement.title }}</li>
+  {% endfor %}
+
+  {% else %}
+      <li> <i></i>>دستاوردی ثبت نشده است.</li>
+  {% endif %}
+</div>
+
+          </div>
+        </div>
+      </div>
+
+    <!-- Contact Form -->
+      <div class="contact-form-section" id="contact" data-aos="fade-up" data-aos-delay="100">
+            <div class="row">
+              <div class="col-lg-8 mx-auto">
+                <div class="contact-form-wrapper">
+                  <h3 class="text-center mb-4">برنامه‌ریزی برای مشاوره</h3>
+                  <p class="text-center mb-4">
+                    آماده خرید، فروش یا سرمایه‌گذاری هستید؟ بیایید درباره اهداف
+                    املاک شما صحبت کنیم و راه‌حل ایده‌آل را پیدا کنیم.
+                  </p>
+                  {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-success">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                  <form action="{% url 'agent_profile' agent.slug %}" method="post" >
+                      {% csrf_token %}
+                    <div class="row">
+                      <div class="col-md-6 mb-3 {% if form.name.errors %}text-danger{% endif %}">
+                        <label for="name" class="form-label">نام کامل</label>
+                        {{ form.name }}
+                        {{ form.name.errors }}
+                      </div>
+                      <div class="col-md-6 mb-3 {% if form.email.errors %}text-danger{% endif %}">
+                        <label for="email" class="form-label">آدرس ایمیل</label>
+                        {{ form.email }}
+                        {{ form.email.errors }}
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-6 mb-3 {% if form.phone.errors %}text-danger{% endif %}">
+                        <label for="phone" class="form-label">شماره تلفن</label>
+                        {{ form.phone }}
+                        {{ form.phone.errors }}
+                      </div>
+                      <div class="col-md-6 mb-3 {% if form.service.errors %}text-danger{% endif %}">
+                        <label for="service" class="form-label">علاقه‌مند به</label>
+                        {{ form.service }}
+                        {{ form.service.errors }}
+                      </div>
+                    </div>
+
+                    <div class="mb-3 {% if form.message.errors %}text-danger{% endif %}">
+                      <label for="message" class="form-label">پیام</label>
+                      {{ form.message }}
+                      {{ form.message.errors }}
+                    </div>
+                    <div class="text-center">
+                      <button type="submit" class="btn btn-success btn-lg">
+                        ارسال پیام
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+    </div>
+  </section>
+  <!-- /Agent Profile Section -->
+</main>
+{% endblock %}

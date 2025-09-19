@@ -1,0 +1,422 @@
+{% extends 'shared/_layout.html' %}
+{% load humanize %}
+{% load poll_extras %}
+{% load jalali_tags %}
+
+{% block title %}
+    ملک {{ property.title }} - {{ site_setting.site_name }}
+{% endblock %}
+
+{% block content %}
+    {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">{{ property.title }}</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{% url 'index_page' %}">صفحه اصلی</a></li>
+                    <li><a href="{% url 'property_module:property_list' %}">املاک</a></li>
+                    <li class="current">{{ property.title|truncatechars:20 }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div><!-- End Page Title -->
+
+    <!-- Property Details Section -->
+    <section id="property-details" class="property-details section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+          <div class="col-lg-7">
+
+            <!-- Property Hero Section -->
+            <div class="property-hero mb-5" data-aos="fade-up" data-aos-delay="200">
+              <div class="hero-image-container">
+                <div class="property-gallery-slider swiper init-swiper">
+  <script type="application/json" class="swiper-config">
+    {
+      "loop": true,
+      "speed": 600,
+      "autoplay": {
+        "delay": 5000
+      },
+      "navigation": {
+        "nextEl": ".swiper-button-next",
+        "prevEl": ".swiper-button-prev"
+      },
+      "thumbs": {
+        "swiper": ".property-thumbnails-slider"
+      }
+    }
+  </script>
+  <div class="swiper-wrapper">
+    <!-- تصویر ویژه (featured_image) به‌عنوان اولین اسلاید -->
+    {% if property.featured_image %}
+      <div class="swiper-slide">
+        <img src="{{ property.featured_image.url }}" class="img-fluid hero-image" alt="{{ property.title }}">
+        <div class="hero-overlay">
+          <div class="property-badge">
+            {% for status in property.status.all %}
+              <span class="status-badge ">{{ status.name }}</span>
+            {% endfor %}
+            {% if property.special_property %}
+              <span class="status-badge">ویژه</span>
+            {% endif %}
+          </div>
+
+        </div>
+      </div>
+    {% endif %}
+    <!-- تصاویر دیگر از PropertyImage -->
+    {% for image in property.images.all %}
+      <div class="swiper-slide">
+        <img src="{{ image.image.url }}" class="img-fluid hero-image" alt="{{ image.caption|default:image.property.title }}">
+      </div>
+    {% endfor %}
+  </div>
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+</div>
+              </div>
+
+              <div class="thumbnail-gallery mt-3">
+                <div class="property-thumbnails-slider swiper init-swiper">
+                  <script type="application/json" class="swiper-config">
+                    {
+                      "loop": true,
+                      "spaceBetween": 10,
+                      "slidesPerView": 4,
+                      "freeMode": true,
+                      "watchSlidesProgress": true,
+                      "breakpoints": {
+                        "576": {
+                          "slidesPerView": 5
+                        },
+                        "768": {
+                          "slidesPerView": 6
+                        }
+                      }
+                    }
+                  </script>
+                  <div class="swiper-wrapper">
+                  <div class="swiper-slide">
+                  <img src="{{ property.featured_image.url }}" class="img-fluid hero-image" alt="{{ property.title }}">
+                  </div>
+                      {% for image in property.images.all %}
+      <div class="swiper-slide">
+        <img src="{{ image.image.url }}" class="img-fluid hero-image" alt="{{ image.caption|default:image.property.title }}">
+      </div>
+    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div><!-- End Property Hero -->
+
+            <!-- Property Information -->
+            <div class="property-info mb-5" data-aos="fade-up" data-aos-delay="300">
+              <div class="property-header">
+                <h1 class="property-title">{{ property.title }}</h1>
+                <div class="property-meta">
+                  <span class="address"><i class="bi bi-geo-alt"></i> {{ property.address }}</span>
+                </div>
+              </div>
+
+              <div class="pricing-section">
+                <div class="main-price">
+                    {{ property.price|three_digits_currency }}
+                </div>
+                <div class="price-breakdown">
+                  <span class="deposit">بیانیه:{{ property.deposite|three_digits_currency }} </span>
+                  <span class="available">قابل دسترس از {{ property.created_at|show_my_jalali_date }}</span>
+                </div>
+              </div>
+
+              <div class="quick-stats">
+                <div class="stat-grid">
+                  <div class="stat-card">
+                    <div class="stat-icon">
+                      <i class="bi bi-house"></i>
+                    </div>
+                    <div class="stat-content">
+                      <span class="stat-number">{{ property.bedrooms }}</span>
+                      <span class="stat-label">اتاق خواب</span>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-icon">
+                      <i class="bi bi-droplet"></i>
+                    </div>
+                    <div class="stat-content">
+                      <span class="stat-number">{{ property.bathrooms }}</span>
+                      <span class="stat-label">حمام</span>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-icon">
+                      <i class="bi bi-arrows-angle-expand"></i>
+                    </div>
+                    <div class="stat-content">
+                      <span class="stat-number">{{ property.area }}</span>
+                      <span class="stat-label">متراژ(متر مربع)</span>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-icon">
+                      <i class="bi bi-car-front"></i>
+                    </div>
+                    <div class="stat-content">
+                      <span class="stat-number">{{ property.parking_number }}</span>
+                      <span class="stat-label">پارکینگ</span>
+                    </div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-icon">
+                      <i class="bi bi-building"></i>
+                    </div>
+                    <div class="stat-content">
+                      <span class="stat-number">{{ property.floor_number }}</span>
+                      <span class="stat-label">تعداد طبقه</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><!-- End Property Information -->
+
+            <!-- Description & Features -->
+            <div class="property-details mb-5" data-aos="fade-up" data-aos-delay="400">
+              <h3>توضیحات ملک</h3>
+
+              <p> {{ property.description|safe }} </p>
+
+            </div><!-- End Description & Features -->
+
+          </div>
+
+          <!-- Sidebar -->
+          <div class="col-lg-5">
+            <div class="sticky-sidebar">
+
+              <!-- Quick Actions -->
+              <div class="actions-card mb-4" data-aos="fade-up" data-aos-delay="250">
+                <div class="action-buttons">
+                  <a href="{% url 'property_module:schedule_viewing' property.slug %}"
+   class="btn btn-primary btn-lg w-100 mb-3 schedule-btn"
+   data-login="{{ request.user.is_authenticated|yesno:'true,false' }}">
+   <i class="bi bi-calendar-check"></i>
+   برنامه‌ریزی بازدید
+</a>
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <form method="post" action="{% url 'toggle_favorite_property' property.slug %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-primary w-100">
+                          <i class="bi bi-heart"></i>
+                          ذخیره
+                        </button>
+                      </form>
+                    </div>
+                    <div class="col-6">
+                      <button class="btn btn-outline-primary w-100 share-property-btn" data-property-url="{{ request.build_absolute_uri }}">
+                        <i class="bi bi-share"></i>
+                        اشتراک‌گذاری
+                    </button>
+                    </div>
+                  </div>
+                </div>
+              </div><!-- End Quick Actions -->
+
+              <!-- Agent Card -->
+              <div class="agent-card mb-4" data-aos="fade-up" data-aos-delay="350">
+                <div class="agent-header">
+                  <div class="agent-avatar">
+                    <img src="{{ property.agent.image.url }}" class="img-fluid" alt="Agent Photo">
+                    <div class="online-status"></div>
+                  </div>
+                  <div class="agent-info">
+                    <h4>{{ property.agent.name }}</h4>
+                    <p class="agent-role">{{ property.agent.feature }}</p>
+
+                  </div>
+                </div>
+
+                <div class="agent-contact">
+                  <div class="contact-item">
+                    <i class="bi bi-telephone"></i>
+                    <span>{{ property.agent.phone }}</span>
+                  </div>
+                  <div class="contact-item">
+                    <i class="bi bi-envelope"></i>
+                    <span>{{ property.agent.email }}</span>
+                  </div>
+                </div>
+
+                <div class="agent-actions mt-3">
+        <a href="tel:{{ property.agent.phone }}" class="btn btn-success w-100 mb-2">
+            <i class="bi bi-telephone"></i>
+            تماس حالا
+        </a>
+        <a href="mailto:{{ property.agent.email }}?subject=درخواست%20اطلاعات%20ملک%20{{ property.title|urlencode }}" class="btn btn-outline w-100">
+            <i class="bi bi-chat-dots"></i>
+            ارسال پیام
+        </a>
+    </div>
+              </div><!-- End Agent Card -->
+
+              <!-- Contact Form -->
+<div class="contact-form-card mb-4" data-aos="fade-up" data-aos-delay="450">
+    <h4>درخواست اطلاعات</h4>
+    <form action="{% url 'property_module:property_detail' property.slug %}" method="post">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-12 mb-3">
+                {{ form.name }}
+            </div>
+            <div class="col-12 mb-3">
+                {{ form.email }}
+            </div>
+            <div class="col-12 mb-3">
+                {{ form.phone }}
+            </div>
+            <div class="col-12 mb-3">
+                {{ form.interest }}
+            </div>
+            <div class="col-12 mb-3">
+                {{ form.text }}
+            </div>
+        </div>
+        <div class="error-message">
+            {% if form.errors %}
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            {% endif %}
+        </div>
+        <div class="sent-message">
+            {% if success %}
+                درخواست شما با موفقیت ارسال شد!
+            {% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary w-100">ارسال درخواست</button>
+    </form>
+</div><!-- End Contact Form -->
+
+              <!-- Rental Calculator -->
+            {% if property.is_rental %}
+              <div class="calculator-card mb-4" data-aos="fade-up" data-aos-delay="550">
+                <h4>ماشین حساب هزینه ماهانه</h4>
+                <div class="calculator-content">
+                  <div class="cost-item">
+                    <span class="cost-label">اجاره ماهانه</span>
+                    <span class="cost-value">{{ property.price_in_month|three_digits_currency }} </span>
+                  </div>
+                  <div class="cost-item">
+                    <span class="cost-label">هزینه های کاربردی (تخمین زده شده)</span>
+                    <span class="cost-value">{{ property.monthly_cost|three_digits_currency }}</span>
+                  </div>
+                  <div class="cost-item">
+                    <span class="cost-label">پارکینگ</span>
+                    <span class="cost-value">{{ property.parking_price|three_digits_currency }}</span>
+                  </div>
+
+                  <div class="total-cost">
+                    <span class="total-label">کل هزینه ماهانه</span>
+                    <span class="total-value">{{ property.get_total_monthly_cost|three_digits_currency }}</span>
+                  </div>
+                </div>
+              </div>
+                {% endif %}<!-- End Rental Calculator -->
+
+              <!-- Similar Properties -->
+              <div class="similar-properties" data-aos="fade-up" data-aos-delay="650">
+    <h4>املاک مشابه</h4>
+    {% for similar_property in similar_properties %}
+        <a href="{% url 'property_module:property_detail' similar_property.slug %}" class="similar-property-item">
+            <img src="{{ similar_property.featured_image.url }}" class="img-fluid" alt="{{ similar_property.title }}">
+            <div class="similar-info">
+                <h6>{{ similar_property.title }}</h6>
+                <p class="similar-price">
+                    {% if similar_property.is_rental %}
+                        {{ similar_property.price_in_month|three_digits_currency }}/ماه
+                    {% else %}
+                        {{ similar_property.price|three_digits_currency }}
+                    {% endif %}
+                </p>
+                <p class="similar-specs">{{ similar_property.bedrooms }} اتاق • {{ similar_property.bathrooms }} حمام • {{ similar_property.area }} متر مربع</p>
+            </div>
+        </a>
+    {% empty %}
+        <p>ملک مشابهی یافت نشد.</p>
+    {% endfor %}
+</div><!-- End Similar Properties -->
+
+            </div>
+          </div><!-- End Sidebar -->
+
+        </div>
+
+        <!-- Location Section -->
+        <div class="location-section mt-5" data-aos="fade-up" data-aos-delay="700">
+          <h3>موقعیت جغرافیایی</h3>
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="map-wrapper">
+                <iframe src="{{ property.map_embed_url }}" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div><!-- End Location Section -->
+
+      </div>
+
+    </section><!-- /Property Details Section -->
+
+  </main>
+<!--برای پیغام alert-->
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+  const scheduleBtns = document.querySelectorAll('.schedule-btn');
+
+  scheduleBtns.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const isLoggedIn = btn.getAttribute('data-login') === 'true';
+      if (!isLoggedIn) {
+        e.preventDefault(); // جلوگیری از رفتن به لینک
+        Swal.fire({
+          title: "وارد حساب کاربری نشده اید!",
+          text: "برای برنامه ریزی بازدید لطفا ابتدا وارد حساب کاربری خود شوید.",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#077F46FF",
+          cancelButtonColor: "#d33",
+          confirmButtonText: "ورود به حساب",
+          cancelButtonText: "بستن"
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.href = "{% url 'login_page' %}";
+          }
+        });
+      }
+    });
+  });
+});
+    </script>
+
+{% endblock %}

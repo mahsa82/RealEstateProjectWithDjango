@@ -1,0 +1,279 @@
+{% extends 'shared/_layout.html' %}
+
+{% block title %}
+    جزئیات {{ services.title }} - {{ site_setting.site_name }}
+{% endblock %}
+
+{% block content %}
+    <main class="main" dir="rtl">
+      <!-- Page Title -->
+      <div class="page-title light-background">
+        <div
+          class="container d-lg-flex justify-content-between align-items-center"
+        >
+          <h1 class="mb-2 mb-lg-0">جزئیات فروش ملک</h1>
+          <nav class="breadcrumbs">
+            <ol>
+              <li><a href="{% url 'index_page' %}">خانه</a></li>
+              <li class="current">جزئیات فروش ملک</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <!-- End Page Title -->
+
+      <!-- Service Details Section -->
+      <section id="service-details" class="service-details section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row">
+            <div class="col-lg-8">
+              <div class="service-content">
+                <div
+                  class="service-hero"
+                  data-aos="fade-up"
+                  data-aos-delay="150"
+                >
+                  <img
+                    src="/static/assets/img/real-estate/property-exterior-8.webp"
+                    alt="خدمات فروش ملک"
+                    class="img-fluid rounded"
+                  />
+                </div>
+
+                <div
+                  class="service-overview"
+                  data-aos="fade-up"
+                  data-aos-delay="200"
+                >
+                  <h2>فروش حرفه‌ای ملک</h2>
+                  <p class="lead">
+                    ما با ارائه خدمات حرفه‌ای فروش ملک، به شما کمک می‌کنیم تا
+                    ملک خود را با بهترین قیمت و در کمترین زمان به فروش برسانید.
+                  </p>
+
+                  <p>
+                    ما با استفاده از تجربه و تخصص خود، فرآیند فروش را ساده و
+                    کارآمد می‌کنیم. از تحلیل بازار گرفته تا مذاکره، در کنار شما
+                    هستیم.
+                  </p>
+
+                  <p>
+                    تیم ما با بهره‌گیری از استراتژی‌های بازاریابی مدرن و شبکه
+                    گسترده خریداران، بهترین نتیجه را برای شما تضمین می‌کند.
+                  </p>
+                </div>
+
+                <div
+                  class="service-features"
+                  data-aos="fade-up"
+                  data-aos-delay="250"
+                >
+                  <h3>چه چیزهایی شامل می‌شود</h3>
+                  <div class="row g-4">
+                    <div class="col-md-6">
+                      <div class="feature-item">
+                        <div class="feature-icon">
+                          <i class="bi bi-search"></i>
+                        </div>
+                        <div class="feature-content">
+                          <h5>تحلیل بازار</h5>
+                          <p>
+                            تحقیقات جامع بازار و تحلیل قیمت رقابتی برای
+                            موقعیت‌یابی بهینه ملک.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="feature-item">
+                        <div class="feature-icon">
+                          <i class="bi bi-camera"></i>
+                        </div>
+                        <div class="feature-content">
+                          <h5>عکاسی حرفه‌ای</h5>
+                          <p>
+                            عکس‌های باکیفیت و تورهای مجازی برای نمایش ملک شما در
+                            بهترین حالت.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="feature-item">
+                        <div class="feature-icon">
+                          <i class="bi bi-megaphone"></i>
+                        </div>
+                        <div class="feature-content">
+                          <h5>کمپین بازاریابی</h5>
+                          <p>
+                            استراتژی بازاریابی چندکاناله شامل فهرست‌های آنلاین،
+                            رسانه‌های اجتماعی و تبلیغات چاپی.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="feature-item">
+                        <div class="feature-icon">
+                          <i class="bi bi-handshake"></i>
+                        </div>
+                        <div class="feature-content">
+                          <h5>پشتیبانی در مذاکره</h5>
+                          <p>
+                            مذاکره تخصصی برای به دست آوردن بهترین قیمت و شرایط
+                            برای فروش ملک شما.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="service-process"
+                  data-aos="fade-up"
+                  data-aos-delay="300"
+                >
+                  <h3>فرآیند ما</h3>
+                  <div class="process-steps">
+                    <div class="process-step">
+                      <div class="step-number">۱</div>
+                      <div class="step-content">
+                        <h5>مشاوره اولیه</h5>
+                        <p>
+                          ما با شما ملاقات می‌کنیم تا اهداف، زمان‌بندی و جزئیات
+                          ملک شما را بررسی کرده و استراتژی فروش سفارشی ایجاد
+                          کنیم.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="process-step">
+                      <div class="step-number">۲</div>
+                      <div class="step-content">
+                        <h5>آماده‌سازی ملک</h5>
+                        <p>
+                          مشاوره حرفه‌ای برای چیدمان، عکاسی و آماده‌سازی مواد
+                          بازاریابی برای حداکثر جذابیت.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="process-step">
+                      <div class="step-number">۳</div>
+                      <div class="step-content">
+                        <h5>راه‌اندازی در بازار</h5>
+                        <p>
+                          فهرست‌بندی استراتژیک در چندین پلتفرم با بازاریابی
+                          هدفمند برای دسترسی به خریداران واجد شرایط.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="process-step">
+                      <div class="step-number">۴</div>
+                      <div class="step-content">
+                        <h5>پشتیبانی در نهایی‌سازی</h5>
+                        <p>
+                          پشتیبانی کامل در مذاکرات، بازرسی‌ها و نهایی‌سازی برای
+                          اطمینان از معامله‌ای روان.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="sidebar">
+                <div
+                  class="contact-form-widget"
+                  data-aos="fade-up"
+                  data-aos-delay="200"
+                >
+                  <h4>فرم فروش ملک</h4>
+                  <p>
+                    آماده فروش ملک خود هستید؟ برای فروش ملک خود اطلاعات زیر را کامل کنید.
+                  </p>
+
+                  <form action="{% url 'service_detail' service.pk %}" method="post">
+                      {% csrf_token %}
+                      <div class="row gy-3">
+                        <div class="col-12">
+                          {{ form.name }}
+                        </div>
+                        <div class="col-12">
+                          {{ form.email }}
+                        </div>
+                        <div class="col-12">
+                          {{ form.phone }}
+                        </div>
+                        <div class="col-12">
+                          {{ form.property_type }}
+                        </div>
+                        <div class="col-12">
+                          {{ form.address }}
+                        </div>
+                        <div class="col-12">
+                          {{ form.message }}
+                        </div>
+                        <div class="col-12">
+                          <button type="submit" class="btn btn-primary w-100">درخواست فروش</button>
+                        </div>
+                      </div>
+                    </form>
+
+                </div>
+
+                <div
+                  class="quick-info-widget"
+                  data-aos="fade-up"
+                  data-aos-delay="250"
+                >
+                  <h4>حقایق سریع</h4>
+                  <ul class="info-list">
+                    <li>
+                      <i class="bi bi-clock"></i>
+                      <span>مشاوره اولیه رایگان</span>
+                    </li>
+                    <li>
+                      <i class="bi bi-shield-check"></i>
+                      <span>دارای مجوز و بیمه</span>
+                    </li>
+                    <li>
+                      <i class="bi bi-graph-up"></i>
+                      <span>نتایج بالاتر از بازار</span>
+                    </li>
+                    <li>
+                      <i class="bi bi-headset"></i>
+                      <span>پشتیبانی ۲۴/۷</span>
+                    </li>
+                  </ul>
+                </div>
+
+
+                <div
+                  class="related-services-widget"
+                  data-aos="fade-up"
+                  data-aos-delay="350"
+                >
+                  <h4>خدمات مرتبط</h4>
+                  <div class="service-links">
+                    {% for service in related_services %}
+                    <a href="{{ service.url_button }}" class="service-link">
+                      <i class="bi bi-house-add"></i>
+                      <span>{{ service.title }}</span>
+                      <i class="bi bi-arrow-left"></i>
+                    </a>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- /Service Details Section -->
+    </main>
+
+{% endblock %}

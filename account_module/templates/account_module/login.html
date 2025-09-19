@@ -1,0 +1,40 @@
+{% extends 'shared/_layout.html' %}
+
+{% block title %} ورود - {{ site_setting.site_name }}{% endblock %}
+
+{% block content %}
+<section class="d-flex align-items-center justify-content-center min-vh-100">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="contact-form-wrapper shadow p-4 rounded bg-white">
+          <h3 class="text-center mb-4">فرم ورود</h3>
+          <p class="text-center mb-4">
+            لطفا اطلاعات زیر را کامل کنید.
+          </p>
+          <form action="{% url 'login_page' %}" method="post">
+            {% csrf_token %}
+            <div class="mb-3 {% if login_form.email.errors %}text-danger{% endif %}">
+              {{ login_form.email.label_tag }}
+              {{ login_form.email }}
+              {{ login_form.email.errors }}
+            </div>
+            <div class="mb-3 {% if login_form.password.errors %}text-danger{% endif %}">
+              {{ login_form.password.label_tag }}
+              {{ login_form.password }}
+              {{ login_form.password.errors }}
+            </div>
+          <p><a href="{% url 'forget_password_page' %}"> بازیابی رمز عبور</a></p>
+            <div class="text-center">
+
+              <button type="submit" class="btn btn-success btn-lg">
+                ورود
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

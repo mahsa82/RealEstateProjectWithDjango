@@ -1,0 +1,74 @@
+{% extends 'shared/_layout.html' %}
+
+{% block title %}مشاوران - {{ site_setting.site_name }}{% endblock %}
+
+{% block content %}
+<main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">مشاوران</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index_page' %}">خانه</a></li>
+            <li class="current">مشاوران</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Agents Section -->
+    <section id="agents" class="agents section">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+          {% for agent in agents %}
+          <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="agent-card">
+              <div class="agent-image">
+                <img src="{{ agent.image.url}}" alt="{{ agent.name }}" class="img-fluid">
+                {% if agent.feature %}
+                <div class="badge-overlay">
+                  <span class="top-seller-badge">{{ agent.feature }}</span>
+                </div>
+                {% endif %}
+              </div>
+              <div class="agent-info">
+                <h4>{{ agent.name }}</h4>
+                <span class="role">{{ agent.title }}</span>
+                <p class="location"><i class="bi bi-geo-alt"></i>{{ agent.location }}</p>
+                <div class="specialties">
+                    {% if agent.specialization.all %}
+                        {% for spec in agent.specialization.all %}
+                        <span class="specialty-tag">{{ spec.name }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <span class="specialty-tag">بدون تخصص</span>
+                    {% endif %}
+                </div>
+
+                <div class="contact-links">
+                  <a href="tel:{{ agent.phone }}"><i class="bi bi-telephone"></i></a>
+                  <a href="mailto:{{ agent.email }}"><i class="bi bi-envelope"></i></a>
+                  <a href="{{ agent.whatsapp }}"><i class="bi bi-whatsapp"></i></a>
+                  <a href="{{ agent.linkedin }}"><i class="bi bi-linkedin"></i></a>
+                </div>
+                <a href="{% url 'agent_profile' agent.slug %}" class="view-listings-btn">مشاهده پروفایل</a>
+              </div>
+            </div>
+          </div><!-- End Agent Card -->
+          {% empty %}
+          <div class="col-12 text-center">
+            <p>هیچ مشاوری یافت نشد.</p>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="500">
+          <a href="{% url 'agents_list' %}" class="btn-view-all-agents">مشاهده تمام مشاوران</a>
+        </div>
+      </div>
+    </section><!-- /Agents Section -->
+
+</main>
+{% endblock %}
