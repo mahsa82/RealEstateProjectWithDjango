@@ -220,13 +220,15 @@
 </a>
                   <div class="row g-2">
                     <div class="col-6">
-                      <form method="post" action="{% url 'toggle_favorite_property' property.slug %}">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-outline-primary w-100">
-                          <i class="bi bi-heart"></i>
-                          ذخیره
-                        </button>
-                      </form>
+                        <form method="post" action="{% url 'toggle_favorite_property' property.slug %}">
+                          {% csrf_token %}
+                          <button type="submit"
+                                  class="btn btn-outline-primary w-100 save-btn"
+                                  data-login="{{ request.user.is_authenticated|yesno:'true,false' }}">
+                            <i class="bi bi-heart"></i>
+                            ذخیره
+                          </button>
+                        </form>
                     </div>
                     <div class="col-6">
                       <button class="btn btn-outline-primary w-100 share-property-btn" data-property-url="{{ request.build_absolute_uri }}">
@@ -390,18 +392,43 @@
 
   </main>
 <!--برای پیغام alert-->
-    <script>
-    document.addEventListener("DOMContentLoaded", function() {
+ <script>
+document.addEventListener("DOMContentLoaded", function() {
+  // دکمه بازدید
   const scheduleBtns = document.querySelectorAll('.schedule-btn');
-
   scheduleBtns.forEach(btn => {
     btn.addEventListener('click', function(e) {
       const isLoggedIn = btn.getAttribute('data-login') === 'true';
       if (!isLoggedIn) {
-        e.preventDefault(); // جلوگیری از رفتن به لینک
+        e.preventDefault();
         Swal.fire({
-          title: "وارد حساب کاربری نشده اید!",
-          text: "برای برنامه ریزی بازدید لطفا ابتدا وارد حساب کاربری خود شوید.",
+          title: "وارد حساب کاربری نشده‌اید!",
+          text: "برای برنامه‌ریزی بازدید لطفاً ابتدا وارد حساب کاربری شوید.",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#077F46FF",
+          cancelButtonColor: "#d33",
+          confirmButtonText: "ورود به حساب",
+          cancelButtonText: "بستن"
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.href = "{% url 'login_page' %}";
+          }
+        });
+      }
+    });
+  });
+
+  // دکمه ذخیره علاقه‌مندی
+  const saveBtns = document.querySelectorAll('.save-btn');
+  saveBtns.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const isLoggedIn = btn.getAttribute('data-login') === 'true';
+      if (!isLoggedIn) {
+        e.preventDefault(); // جلوگیری از ارسال فرم
+        Swal.fire({
+          title: "وارد حساب کاربری نشده‌اید!",
+          text: "برای ذخیره ملک در علاقه‌مندی‌ها لطفاً وارد حساب کاربری شوید.",
           icon: "warning",
           showCancelButton: true,
           confirmButtonColor: "#077F46FF",
@@ -417,6 +444,6 @@
     });
   });
 });
-    </script>
+</script>
 
 {% endblock %}

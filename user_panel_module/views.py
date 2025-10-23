@@ -60,22 +60,23 @@ class ChangePasswordPage(View):
         }
         return render(request, 'user_panel_module/change_password_page.html', context)
 
-@login_required
-def toggle_favorite_property(request: HttpRequest, slug):
-    if request.method == 'POST':
-        property_obj = get_object_or_404(Property, slug=slug)
-        favorite, created = FavoriteProperty.objects.get_or_create(user=request.user, property=property_obj)
+def toggle_favorite_property(request, slug):
+    if not request.user.is_authenticated:
+        messages.warning(request, "برای ذخیره ملک ابتدا وارد حساب کاربری شوید.")
+        return redirect("login_page")  # آدرس صحیح صفحه لاگین خودت رو بذار
 
-        if not created:
-            favorite.delete()
-            messages.success(request, 'ملک از علاقه‌مندی‌ها حذف شد.')
-            return redirect(reverse('favorite_properties_page'))
-        else:
-            messages.success(request, 'ملک به علاقه‌مندی‌ها اضافه شد.')
-            return redirect(reverse('property_module:property_detail', kwargs={'slug': slug}))
+    property_obj = get_object_or_404(Property, slug=slug)
 
-    messages.error(request, 'درخواست نامعتبر است.')
-    return redirect(reverse('favorite_properties_page'))
+    favorite, created = FavoriteProperty.objects.get_or_create(
+        user=request.user, property=property_obj
+    )
+    if not created:
+        favorite.delete()
+        messages.info(request, "ملک از علاقه‌مندی‌ها حذف شد.")
+    else:
+        messages.success(request, "ملک به علاقه‌مندی‌ها اضافه شد.")
+
+    return redirect("property_module:property_detail", slug=slug)
 
 class FavoritePropertiesPage(View):
     def get(self, request: HttpRequest):

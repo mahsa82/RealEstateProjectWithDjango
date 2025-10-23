@@ -2,14 +2,12 @@ import logging
 import random
 from datetime import date, timedelta
 import json
-from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator
 from site_module.models import SiteSettings
 from .forms import FormContactPropertyForm
 from .models import Property, PropertyType, Availability, ViewingRequest
-from django.urls import reverse
 
 logger = logging.getLogger(__name__)
 
@@ -145,7 +143,6 @@ def rental_list(request):
     }
     return render(request, 'property_module/properties_list.html', context)
 
-@login_required(login_url='login_page')
 def schedule_viewing(request, slug):
     property_obj = get_object_or_404(Property, slug=slug)
     setting = SiteSettings.objects.filter(is_main_setting=True).first()
